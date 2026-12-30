@@ -1,0 +1,2870 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Air Strings — Spatial Music Instrument</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+:root {
+  color-scheme: dark;
+  --cyan: #67efff;
+  --purple: #b58aff;
+  --text: #eef5ff;
+  --muted: #9caec9;
+  --border: rgba(150, 185, 255, 0.18);
+  --panel: rgba(10, 17, 36, 0.88);
+}
+
+body {
+  margin: 0;
+  background: #050713;
+  color: var(--text);
+  font-family: "Segoe UI", system-ui, sans-serif;
+  overflow: hidden;
+}
+
+button, input {
+  font: inherit;
+}
+
+button {
+  color: var(--text);
+  background: rgba(32, 43, 72, 0.85);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 10px 15px;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+button:hover {
+  border-color: var(--cyan);
+  background: rgba(50, 70, 105, 0.95);
+}
+
+button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+button:focus-visible, input:focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: 3px;
+}
+
+.primary {
+  background: linear-gradient(120deg, #5cecff, #a395ff);
+  color: #071024;
+  border: 0;
+  font-weight: 700;
+}
+
+.active {
+  color: var(--cyan);
+  border-color: rgba(103, 239, 255, 0.5);
+  background: rgba(35, 110, 135, 0.24);
+}
+
+#app {
+  position: relative;
+  height: 100dvh;
+  width: 100%;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 15% 20%, #14354a 0%, transparent 48%),
+    radial-gradient(ellipse at 85% 80%, #30204d 0%, transparent 48%),
+    #060918;
+}
+
+#stage {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+#camera {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scaleX(-1);
+  opacity: 0.65;
+  display: none;
+}
+
+#shade {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(
+      to bottom,
+      rgba(4, 7, 18, 0.85),
+      transparent 25%,
+      transparent 72%,
+      rgba(4, 7, 18, 0.9)
+    );
+}
+
+#canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+}
+
+header {
+  position: absolute;
+  z-index: 3;
+  top: 0;
+  left: 0;
+  right: 0;
+  padding: 20px 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  pointer-events: none;
+}
+
+.brand {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.logo {
+  width: 46px;
+  height: 46px;
+  display: grid;
+  place-items: center;
+  background: rgba(103, 239, 255, 0.08);
+  border: 1px solid rgba(103, 239, 255, 0.4);
+  border-radius: 15px;
+  box-shadow: 0 0 20px rgba(103, 239, 255, 0.12);
+}
+
+.brand h1 {
+  font-size: 25px;
+  letter-spacing: -1.3px;
+  margin: 0;
+}
+
+.eyebrow {
+  font-size: 10px;
+  color: var(--cyan);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+#status {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 7px;
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  border-radius: 50px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  color: var(--muted);
+  padding: 7px 11px;
+  font-size: 12px;
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #68758e;
+}
+
+.dot.on {
+  background: #55f4ac;
+  box-shadow: 0 0 10px #55f4ac;
+}
+
+#intro {
+  position: absolute;
+  z-index: 2;
+  top: 42%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  width: min(560px, 90%);
+  pointer-events: none;
+}
+
+#intro h2 {
+  margin: 10px 0;
+  font-size: clamp(42px, 7vw, 88px);
+  line-height: 1;
+  letter-spacing: -0.07em;
+  background: linear-gradient(110deg, white, #83eaff, #c2a0ff);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+#intro p {
+  color: #b6c6e0;
+  font-size: clamp(14px, 1.7vw, 18px);
+  line-height: 1.5;
+}
+
+#intro button {
+  pointer-events: auto;
+  padding: 13px 24px;
+  box-shadow: 0 0 30px rgba(103, 239, 255, 0.2);
+}
+
+#dock {
+  position: absolute;
+  z-index: 4;
+  bottom: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(1000px, calc(100% - 24px));
+  padding: 15px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  backdrop-filter: blur(20px);
+  box-shadow: 0 12px 45px #0005;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.row + .row {
+  border-top: 1px solid var(--border);
+  margin-top: 11px;
+  padding-top: 11px;
+}
+
+.small {
+  font-size: 12px;
+  padding: 8px 11px;
+}
+
+.control {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+input[type="range"] {
+  width: 100px;
+  accent-color: var(--cyan);
+}
+
+#message {
+  color: var(--muted);
+  font-size: 12px;
+  text-align: center;
+  margin-top: 9px;
+  min-height: 16px;
+}
+
+#helpPanel {
+  position: absolute;
+  z-index: 5;
+  right: 16px;
+  top: 85px;
+  width: min(340px, calc(100% - 32px));
+  max-height: 65%;
+  overflow-y: auto;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  background: #10182e;
+  padding: 18px;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+#helpPanel h3 {
+  margin: 0 0 10px;
+}
+
+#helpPanel ol {
+  padding-left: 20px;
+  color: #bfcee6;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+@media (max-width: 650px) {
+  header {
+    padding: 10px;
+    align-items: flex-start;
+  }
+
+  .brand h1 {
+    font-size: 18px;
+  }
+
+  .brand .eyebrow {
+    font-size: 8px;
+  }
+
+  .logo {
+    width: 35px;
+    height: 35px;
+  }
+
+  .pill {
+    padding: 4px 7px;
+    font-size: 10px;
+  }
+
+  #dock {
+    bottom: 8px;
+    padding: 9px;
+  }
+
+  .row {
+    gap: 5px;
+  }
+
+  .row button {
+    font-size: 11px;
+    padding: 7px 9px;
+  }
+
+  #intro {
+    top: 34%;
+  }
+}
+</style>
+</head>
+
+<body>
+<div id="app">
+
+  <div id="stage">
+    <video id="camera" autoplay muted playsinline></video>
+    <div id="shade"></div>
+    <canvas id="canvas"></canvas>
+  </div>
+
+  <header>
+    <div class="brand">
+      <div class="logo">
+        <svg width="30" height="30" viewBox="0 0 32 32"
+             fill="none" stroke="#67efff" stroke-width="1.7">
+          <path d="M5 26 L8 6 L27 26 Z"/>
+          <path d="M11 10 L10 26 M15 14 L15 26
+                   M19 18 L20 26 M23 22 L24 26"/>
+        </svg>
+      </div>
+
+      <div>
+        <div class="eyebrow">Spatial Instrument</div>
+        <h1>Air Strings</h1>
+      </div>
+    </div>
+
+    <div id="status">
+      <div class="pill">
+        <span id="cameraDot" class="dot"></span>
+        <span id="cameraStatus">Camera off</span>
+      </div>
+
+      <div class="pill">
+        <span id="audioDot" class="dot"></span>
+        <span id="audioStatus">Sound off</span>
+      </div>
+
+      <div class="pill" id="handStatus">0 hands</div>
+      <div class="pill" id="stringStatus">0 strings</div>
+      <div class="pill" id="speedStatus">Tracking off</div>
+    </div>
+  </header>
+
+  <section id="intro">
+    <div class="eyebrow">Gesture Music Studio</div>
+    <h2>Play the air.</h2>
+    <p>
+      Create glowing strings in space.<br>
+      Sweep your fingertips to play music.
+    </p>
+    <button id="startHero" class="primary">Start Camera</button>
+  </section>
+
+  <aside id="helpPanel" hidden>
+    <h3>How to play</h3>
+
+    <ol>
+      <li>Start the camera and allow permission.</li>
+      <li>Enable sound.</li>
+      <li>Pinch your thumb and index finger on both hands.</li>
+      <li>Move your hands to stretch a string.</li>
+      <li>Release a pinch to place the string.</li>
+      <li>Sweep an index fingertip across it to play.</li>
+    </ol>
+
+    <p>
+      Longer strings sound lower. Faster movements produce
+      brighter, louder notes.
+    </p>
+
+    <p>
+      Without a camera, select Create Mode and drag to draw
+      a string. Switch to Play Mode to pluck it.
+    </p>
+
+    <button id="closeHelp">Close</button>
+  </aside>
+
+  <section id="dock">
+    <div class="row">
+      <button id="cameraBtn" class="primary">Start Camera</button>
+      <button id="soundBtn">Enable Sound</button>
+      <button id="modeBtn" class="active">Play Mode</button>
+      <button id="undoBtn">Undo</button>
+      <button id="clearBtn">Clear Strings</button>
+      <button id="helpBtn">How to Play</button>
+    </div>
+
+    <div class="row">
+      <label class="control">
+        Volume
+        <input id="volume" type="range" min="0" max="100" value="55">
+        <span id="volumeValue">55%</span>
+      </label>
+
+      <button id="muteBtn" class="small">Mute</button>
+      <button id="reverbBtn" class="small active">Reverb On</button>
+      <button id="videoBtn" class="small active">Camera View On</button>
+      <button id="landmarkBtn" class="small active">Hands On</button>
+      <button id="fullscreenBtn" class="small">Fullscreen</button>
+    </div>
+
+    <div id="message" role="status">
+      Start the camera or use Create Mode to draw a string.
+    </div>
+  </section>
+
+</div>
+
+<script type="module">
+/* ==========================================================
+   AIR STRINGS
+   Single-file optimized browser instrument
+
+   Features:
+   - MediaPipe Hand Landmarker
+   - Web Worker inference
+   - GPU / CPU fallback
+   - Low-resolution tracking
+   - One inference frame in flight
+   - Adaptive landmark smoothing
+   - Two-hand pinch gestures
+   - Persistent floating strings
+   - Karplus–Strong synthesis
+   - Canvas 2D graphics
+   - Mouse and touch interaction
+   ========================================================== */
+
+const $ = id => document.getElementById(id);
+
+const clamp = (v, min, max) => Math.max(min, Math.min(max, v));
+
+const distance = (a, b) =>
+  Math.hypot(a.x - b.x, a.y - b.y);
+
+const midpoint = (a, b) => ({
+  x: (a.x + b.x) / 2,
+  y: (a.y + b.y) / 2
+});
+
+function message(text) {
+  $("message").textContent = text;
+}
+
+const canvas = $("canvas");
+const ctx = canvas.getContext("2d", { alpha: true });
+const video = $("camera");
+const stage = $("stage");
+
+let W = 1;
+let H = 1;
+let DPR = 1;
+
+let strings = [];
+let history = [];
+let particles = [];
+let hands = [];
+
+let nextStringId = 1;
+let nextHandId = 1;
+
+let draft = null;
+let gestureLocked = false;
+let pointerDraft = null;
+let pointerPrevious = null;
+let pointerTime = 0;
+let pointerMode = "play";
+
+let showVideo = true;
+let showLandmarks = true;
+
+let frameId = 0;
+let previousFrame = performance.now();
+let disposed = false;
+
+/* ==========================================================
+   PERFORMANCE SETTINGS
+
+   384 is balanced.
+   320 reduces processing load further.
+   512 may improve detection on distant hands.
+   ========================================================== */
+
+const TRACKING_WIDTH = 384;
+const TARGET_TRACKING_FPS = 30;
+const MIN_TRACKING_INTERVAL = 1000 / TARGET_TRACKING_FPS;
+const SMOOTHING_SECONDS = 0.018;
+
+const MP_VERSION = "0.10.14";
+
+const MP_BASE =
+  `https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@${MP_VERSION}`;
+
+const MODEL_URL =
+  "https://storage.googleapis.com/mediapipe-models/" +
+  "hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task";
+
+/* ==========================================================
+   CANVAS RESIZING
+   ========================================================== */
+
+function resizeCanvas() {
+  const rect = stage.getBoundingClientRect();
+
+  W = Math.max(1, rect.width);
+  H = Math.max(1, rect.height);
+
+  // Limit pixel density to reduce rendering cost.
+  DPR = Math.min(window.devicePixelRatio || 1, 1.5);
+
+  canvas.width = Math.round(W * DPR);
+  canvas.height = Math.round(H * DPR);
+
+  ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+
+  hands = [];
+  draft = null;
+  gestureLocked = false;
+  pointerPrevious = null;
+}
+
+const resizeObserver = new ResizeObserver(resizeCanvas);
+resizeObserver.observe(stage);
+resizeCanvas();
+
+function toPixels(p) {
+  return {
+    x: p.x * W,
+    y: p.y * H
+  };
+}
+
+function toNormalized(x, y) {
+  return {
+    x: clamp(x / W, 0, 1),
+    y: clamp(y / H, 0, 1)
+  };
+}
+
+/* ==========================================================
+   PITCH MAPPING
+   24 notes from C, D, Eb, G, Ab
+   C3 through G7
+   ========================================================== */
+
+const PITCH_CLASSES = [
+  { name: "C", midi: 0 },
+  { name: "D", midi: 2 },
+  { name: "Eb", midi: 3 },
+  { name: "G", midi: 7 },
+  { name: "Ab", midi: 8 }
+];
+
+const NOTES = [];
+
+for (let octave = 3; octave <= 7; octave++) {
+  for (const pc of PITCH_CLASSES) {
+    if (NOTES.length >= 24) break;
+
+    const midi = (octave + 1) * 12 + pc.midi;
+
+    NOTES.push({
+      name: pc.name + octave,
+      midi,
+      frequency: 440 * Math.pow(2, (midi - 69) / 12)
+    });
+  }
+}
+
+function getPitch(a, b) {
+  const length = distance(a, b);
+
+  const t = clamp(
+    (length - 0.06) / (1.05 - 0.06),
+    0,
+    1
+  );
+
+  return NOTES[
+    Math.round((1 - t) * (NOTES.length - 1))
+  ];
+}
+
+const COLORS = [
+  "#67efff",
+  "#b58aff",
+  "#72a7ff",
+  "#70ffd0",
+  "#dd9cff"
+];
+
+/* ==========================================================
+   STRING MANAGEMENT
+   ========================================================== */
+
+function updateUI() {
+  $("handStatus").textContent =
+    `${hands.length} ${hands.length === 1 ? "hand" : "hands"}`;
+
+  $("stringStatus").textContent =
+    `${strings.length} ${strings.length === 1 ? "string" : "strings"}`;
+
+  $("undoBtn").disabled = history.length === 0;
+  $("clearBtn").disabled = strings.length === 0;
+
+  $("intro").hidden = cameraRunning || strings.length > 0;
+}
+
+function saveHistory() {
+  history.push(strings.map(s => ({
+    ...s,
+    a: { ...s.a },
+    b: { ...s.b },
+    cooldowns: new Map()
+  })));
+
+  if (history.length > 30) history.shift();
+}
+
+function addString(a, b) {
+  if (distance(a, b) < 0.025) return;
+
+  saveHistory();
+
+  const s = {
+    id: nextStringId++,
+    a: { ...a },
+    b: { ...b },
+    note: getPitch(a, b),
+    color: COLORS[strings.length % COLORS.length],
+    vibration: 0,
+    lastPluck: 0,
+    cooldowns: new Map()
+  };
+
+  strings.push(s);
+
+  message(`String placed · ${s.note.name}`);
+  updateUI();
+}
+
+$("undoBtn").onclick = () => {
+  if (!history.length) return;
+
+  strings = history.pop();
+  draft = null;
+  pointerDraft = null;
+
+  updateUI();
+  message("Last change undone.");
+};
+
+$("clearBtn").onclick = () => {
+  if (!strings.length) return;
+
+  saveHistory();
+
+  strings = [];
+  draft = null;
+  pointerDraft = null;
+  particles = [];
+
+  updateUI();
+  message("All strings cleared.");
+};
+
+/* ==========================================================
+   WEB AUDIO
+   Procedural Karplus–Strong synthesis
+   ========================================================== */
+
+let audio = null;
+let masterGain = null;
+let dryGain = null;
+let wetGain = null;
+let convolver = null;
+let compressor = null;
+
+let soundEnabled = false;
+let muted = false;
+let reverbEnabled = true;
+
+const voices = new Set();
+const bufferCache = new Map();
+const MAX_VOICES = 12;
+
+function updateVolume() {
+  const volume = Number($("volume").value) / 100;
+
+  $("volumeValue").textContent =
+    Math.round(volume * 100) + "%";
+
+  if (audio && masterGain) {
+    masterGain.gain.setTargetAtTime(
+      muted ? 0 : volume * 0.65,
+      audio.currentTime,
+      0.015
+    );
+  }
+}
+
+$("volume").oninput = updateVolume;
+
+async function initializeAudio() {
+  if (!audio || audio.state === "closed") {
+    const AudioContextClass =
+      window.AudioContext || window.webkitAudioContext;
+
+    if (!AudioContextClass) {
+      throw new Error("Web Audio is unavailable.");
+    }
+
+    audio = new AudioContextClass({
+      latencyHint: "interactive"
+    });
+
+    masterGain = audio.createGain();
+    dryGain = audio.createGain();
+    wetGain = audio.createGain();
+    convolver = audio.createConvolver();
+    compressor = audio.createDynamicsCompressor();
+
+    compressor.threshold.value = -16;
+    compressor.knee.value = 14;
+    compressor.ratio.value = 5;
+    compressor.attack.value = 0.004;
+    compressor.release.value = 0.18;
+
+    dryGain.gain.value = 1;
+    wetGain.gain.value = reverbEnabled ? 0.18 : 0;
+
+    // Generate a synthetic reverb impulse.
+    const length = Math.floor(audio.sampleRate * 1.5);
+
+    const impulse = audio.createBuffer(
+      2,
+      length,
+      audio.sampleRate
+    );
+
+    for (let ch = 0; ch < 2; ch++) {
+      const data = impulse.getChannelData(ch);
+
+      for (let i = 0; i < length; i++) {
+        const t = i / length;
+
+        data[i] =
+          (Math.random() * 2 - 1) *
+          Math.pow(1 - t, 3);
+      }
+    }
+
+    convolver.buffer = impulse;
+
+    dryGain.connect(masterGain);
+    convolver.connect(wetGain);
+    wetGain.connect(masterGain);
+    masterGain.connect(compressor);
+    compressor.connect(audio.destination);
+
+    updateVolume();
+  }
+
+  await audio.resume();
+
+  soundEnabled = audio.state === "running";
+
+  $("audioDot").classList.toggle("on", soundEnabled);
+  $("audioStatus").textContent =
+    soundEnabled ? "Sound on" : "Sound off";
+
+  $("soundBtn").textContent =
+    soundEnabled ? "Disable Sound" : "Enable Sound";
+}
+
+function stopVoices() {
+  for (const voice of [...voices]) {
+    try {
+      voice.source.stop();
+    } catch {}
+
+    voice.cleanup();
+  }
+}
+
+$("soundBtn").onclick = async () => {
+  $("soundBtn").disabled = true;
+
+  try {
+    if (soundEnabled) {
+      soundEnabled = false;
+      stopVoices();
+
+      if (audio && audio.state === "running") {
+        await audio.suspend();
+      }
+
+      $("audioDot").classList.remove("on");
+      $("audioStatus").textContent = "Sound off";
+      $("soundBtn").textContent = "Enable Sound";
+
+      message("Sound disabled.");
+    } else {
+      await initializeAudio();
+      message("Sound enabled. Sweep across a string.");
+    }
+  } catch (error) {
+    message("Audio error: " + error.message);
+  } finally {
+    $("soundBtn").disabled = false;
+  }
+};
+
+$("muteBtn").onclick = () => {
+  muted = !muted;
+
+  $("muteBtn").textContent = muted ? "Unmute" : "Mute";
+  $("muteBtn").classList.toggle("active", muted);
+
+  updateVolume();
+};
+
+$("reverbBtn").onclick = () => {
+  reverbEnabled = !reverbEnabled;
+
+  $("reverbBtn").textContent =
+    reverbEnabled ? "Reverb On" : "Reverb Off";
+
+  $("reverbBtn").classList.toggle("active", reverbEnabled);
+
+  if (audio && wetGain) {
+    wetGain.gain.setTargetAtTime(
+      reverbEnabled ? 0.18 : 0,
+      audio.currentTime,
+      0.03
+    );
+  }
+};
+
+/* ==========================================================
+   KARPLUS–STRONG
+
+   Synthesized delay-line feedback.
+   Buffers are generated locally and cached by pitch.
+   No external audio samples.
+   ========================================================== */
+
+function synthesizeString(note) {
+  if (bufferCache.has(note.midi)) {
+    return bufferCache.get(note.midi);
+  }
+
+  const sr = audio.sampleRate;
+  const frequency = note.frequency;
+
+  const duration = clamp(
+    3.2 - frequency / 4000,
+    1.5,
+    3.2
+  );
+
+  const length = Math.floor(sr * duration);
+
+  const delay = Math.max(
+    2,
+    sr / frequency - 0.5
+  );
+
+  const ringLength = Math.ceil(delay) + 2;
+  const ring = new Float32Array(ringLength);
+
+  let previousNoise = 0;
+  let mean = 0;
+
+  for (let i = 0; i < ringLength; i++) {
+    previousNoise =
+      previousNoise * 0.25 +
+      (Math.random() * 2 - 1) * 0.75;
+
+    ring[i] = previousNoise;
+    mean += ring[i];
+  }
+
+  mean /= ringLength;
+
+  for (let i = 0; i < ringLength; i++) {
+    ring[i] -= mean;
+  }
+
+  const buffer = audio.createBuffer(1, length, sr);
+  const output = buffer.getChannelData(0);
+
+  const decayTime = 1.8;
+  const feedback = Math.exp(
+    -3 / (frequency * decayTime)
+  );
+
+  let write = 0;
+  let previous = 0;
+
+  for (let n = 0; n < length; n++) {
+    let read = write - delay;
+
+    if (read < 0) read += ringLength;
+
+    const floor = Math.floor(read);
+    const i0 = floor % ringLength;
+    const i1 = (i0 + 1) % ringLength;
+    const fraction = read - floor;
+
+    const sample =
+      ring[i0] * (1 - fraction) +
+      ring[i1] * fraction;
+
+    const filtered = 0.5 * (sample + previous);
+
+    ring[write] = filtered * feedback;
+    previous = sample;
+
+    output[n] = sample * 0.85;
+
+    write++;
+
+    if (write >= ringLength) write = 0;
+  }
+
+  const fade = Math.min(1024, length);
+
+  for (let i = 0; i < fade; i++) {
+    output[length - fade + i] *= 1 - i / fade;
+  }
+
+  bufferCache.set(note.midi, buffer);
+
+  return buffer;
+}
+
+function playNote(note, speed) {
+  if (
+    !soundEnabled ||
+    !audio ||
+    audio.state !== "running" ||
+    muted
+  ) {
+    return;
+  }
+
+  if (voices.size >= MAX_VOICES) {
+    const oldest = voices.values().next().value;
+
+    if (oldest) {
+      try {
+        oldest.source.stop();
+      } catch {}
+
+      oldest.cleanup();
+    }
+  }
+
+  const strength = clamp(speed / 1.5, 0.12, 1);
+
+  const source = audio.createBufferSource();
+  const filter = audio.createBiquadFilter();
+  const gain = audio.createGain();
+
+  source.buffer = synthesizeString(note);
+
+  filter.type = "lowpass";
+  filter.frequency.value = clamp(
+    800 + strength * 10500,
+    500,
+    audio.sampleRate * 0.45
+  );
+
+  filter.Q.value = 0.35;
+
+  const now = audio.currentTime;
+  const amplitude = 0.08 + strength * 0.55;
+
+  gain.gain.setValueAtTime(0.0001, now);
+  gain.gain.exponentialRampToValueAtTime(
+    amplitude,
+    now + 0.003
+  );
+
+  source.connect(filter);
+  filter.connect(gain);
+
+  gain.connect(dryGain);
+  gain.connect(convolver);
+
+  let cleaned = false;
+
+  const voice = {
+    source,
+
+    cleanup() {
+      if (cleaned) return;
+
+      cleaned = true;
+
+      source.disconnect();
+      filter.disconnect();
+      gain.disconnect();
+
+      voices.delete(voice);
+    }
+  };
+
+  voices.add(voice);
+  source.onended = () => voice.cleanup();
+
+  source.start();
+}
+
+/* ==========================================================
+   CAMERA AND TRACKING STATE
+   ========================================================== */
+
+let cameraRunning = false;
+let cameraStarting = false;
+let cameraGeneration = 0;
+
+let stream = null;
+let trackingWorker = null;
+let fallbackLandmarker = null;
+let workerURL = null;
+
+let inferenceBusy = false;
+let lastVideoTime = -1;
+let lastInferenceTime = 0;
+let trackingMs = 0;
+let trackingBackend = "OFF";
+let lastResultTime = 0;
+
+const inferenceCanvas = document.createElement("canvas");
+
+const inferenceCtx = inferenceCanvas.getContext("2d", {
+  alpha: false,
+  willReadFrequently: false
+});
+
+/* ==========================================================
+   WEB WORKER
+
+   This function is serialized into a Blob worker.
+   MediaPipe inference runs away from the UI thread.
+   ========================================================== */
+
+function handTrackingWorker() {
+  let landmarker = null;
+
+  self.onmessage = async event => {
+    const data = event.data;
+
+    if (data.type === "INIT") {
+      try {
+        const vision = await import(
+          data.base + "/vision_bundle.mjs"
+        );
+
+        const fileset =
+          await vision.FilesetResolver.forVisionTasks(
+            data.base + "/wasm"
+          );
+
+        let backend = "GPU";
+
+        const options = {
+          baseOptions: {
+            modelAssetPath: data.model,
+            delegate: "GPU"
+          },
+
+          runningMode: "VIDEO",
+          numHands: 2,
+
+          minHandDetectionConfidence: 0.55,
+          minHandPresenceConfidence: 0.55,
+          minTrackingConfidence: 0.55
+        };
+
+        try {
+          landmarker =
+            await vision.HandLandmarker.createFromOptions(
+              fileset,
+              {
+                ...options,
+                canvas: new OffscreenCanvas(1, 1)
+              }
+            );
+
+        } catch (gpuError) {
+          backend = "CPU";
+
+          landmarker =
+            await vision.HandLandmarker.createFromOptions(
+              fileset,
+              {
+                ...options,
+
+                baseOptions: {
+                  modelAssetPath: data.model,
+                  delegate: "CPU"
+                },
+
+                canvas: new OffscreenCanvas(1, 1)
+              }
+            );
+        }
+
+        self.postMessage({
+          type: "READY",
+          backend
+        });
+
+      } catch (error) {
+        self.postMessage({
+          type: "INIT_ERROR",
+          error: String(error.message || error)
+        });
+      }
+
+      return;
+    }
+
+    if (data.type === "FRAME") {
+      const bitmap = data.bitmap;
+
+      try {
+        if (!landmarker) {
+          throw new Error("Landmarker not initialized.");
+        }
+
+        const start = performance.now();
+
+        const result = landmarker.detectForVideo(
+          bitmap,
+          data.timestamp
+        );
+
+        const elapsed = performance.now() - start;
+
+        self.postMessage({
+          type: "RESULT",
+
+          landmarks: result.landmarks,
+          handedness: result.handedness,
+
+          timestamp: data.timestamp,
+          inferenceMs: elapsed
+        });
+
+      } catch (error) {
+        self.postMessage({
+          type: "FRAME_ERROR",
+          error: String(error.message || error)
+        });
+
+      } finally {
+        if (bitmap) bitmap.close();
+      }
+    }
+
+    if (data.type === "CLOSE") {
+      try {
+        if (landmarker) landmarker.close();
+      } catch {}
+
+      landmarker = null;
+      self.close();
+    }
+  };
+}
+
+/* ==========================================================
+   INITIALIZE WORKER
+   ========================================================== */
+
+function initializeWorker() {
+  return new Promise((resolve, reject) => {
+    if (
+      !window.Worker ||
+      !window.OffscreenCanvas ||
+      !window.createImageBitmap
+    ) {
+      reject(new Error("Worker graphics unavailable."));
+      return;
+    }
+
+    let settled = false;
+
+    const source =
+      `(${handTrackingWorker.toString()})();`;
+
+    const blob = new Blob(
+      [source],
+      { type: "application/javascript" }
+    );
+
+    workerURL = URL.createObjectURL(blob);
+
+    try {
+      trackingWorker = new Worker(workerURL);
+    } catch (error) {
+      URL.revokeObjectURL(workerURL);
+      workerURL = null;
+
+      reject(error);
+      return;
+    }
+
+    const timeout = setTimeout(() => {
+      if (settled) return;
+
+      settled = true;
+      reject(new Error("Worker initialization timed out."));
+    }, 60000);
+
+    trackingWorker.onmessage = event => {
+      const data = event.data;
+
+      if (data.type === "READY") {
+        if (settled) return;
+
+        settled = true;
+        clearTimeout(timeout);
+
+        trackingBackend = "Worker " + data.backend;
+
+        resolve();
+        return;
+      }
+
+      if (data.type === "INIT_ERROR") {
+        if (!settled) {
+          settled = true;
+          clearTimeout(timeout);
+
+          reject(new Error(data.error));
+        }
+
+        return;
+      }
+
+      if (data.type === "RESULT") {
+        inferenceBusy = false;
+
+        if (!cameraRunning) return;
+
+        updateTrackingPerformance(data.inferenceMs);
+
+        processHands(
+          data.landmarks || [],
+          data.timestamp
+        );
+
+        return;
+      }
+
+      if (data.type === "FRAME_ERROR") {
+        inferenceBusy = false;
+
+        console.error("Worker tracking error:", data.error);
+
+        if (cameraRunning) {
+          switchToMainThread(data.error);
+        }
+      }
+    };
+
+    trackingWorker.onerror = error => {
+      if (!settled) {
+        settled = true;
+        clearTimeout(timeout);
+
+        reject(new Error(error.message || "Worker failed."));
+      } else if (cameraRunning) {
+        switchToMainThread("Worker unavailable.");
+      }
+    };
+
+    trackingWorker.postMessage({
+      type: "INIT",
+      base: MP_BASE,
+      model: MODEL_URL
+    });
+  });
+}
+
+function destroyWorker() {
+  if (trackingWorker) {
+    trackingWorker.terminate();
+    trackingWorker = null;
+  }
+
+  if (workerURL) {
+    URL.revokeObjectURL(workerURL);
+    workerURL = null;
+  }
+
+  inferenceBusy = false;
+}
+
+/* ==========================================================
+   MAIN THREAD FALLBACK
+
+   Used only if Web Worker initialization fails.
+   Input remains low resolution.
+   ========================================================== */
+
+async function initializeFallback() {
+  if (fallbackLandmarker) return;
+
+  const vision = await import(
+    MP_BASE + "/vision_bundle.mjs"
+  );
+
+  const fileset =
+    await vision.FilesetResolver.forVisionTasks(
+      MP_BASE + "/wasm"
+    );
+
+  const options = {
+    baseOptions: {
+      modelAssetPath: MODEL_URL,
+      delegate: "GPU"
+    },
+
+    runningMode: "VIDEO",
+    numHands: 2,
+
+    minHandDetectionConfidence: 0.55,
+    minHandPresenceConfidence: 0.55,
+    minTrackingConfidence: 0.55
+  };
+
+  try {
+    fallbackLandmarker =
+      await vision.HandLandmarker.createFromOptions(
+        fileset,
+        options
+      );
+
+    trackingBackend = "Main GPU";
+
+  } catch {
+    options.baseOptions.delegate = "CPU";
+
+    fallbackLandmarker =
+      await vision.HandLandmarker.createFromOptions(
+        fileset,
+        options
+      );
+
+    trackingBackend = "Main CPU";
+  }
+}
+
+let switchingBackend = false;
+
+async function switchToMainThread(reason) {
+  if (switchingBackend || !cameraRunning) return;
+
+  switchingBackend = true;
+
+  destroyWorker();
+
+  message("Switching to compatible tracking mode...");
+
+  console.warn(reason);
+
+  const generation = cameraGeneration;
+
+  try {
+    await initializeFallback();
+
+    if (generation !== cameraGeneration) return;
+
+    message(
+      "Compatibility tracking enabled. Pinch both hands to create."
+    );
+
+  } catch (error) {
+    stopCamera();
+    message("Tracking unavailable: " + error.message);
+
+  } finally {
+    switchingBackend = false;
+  }
+}
+
+async function initializeTracking() {
+  try {
+    await initializeWorker();
+
+  } catch (error) {
+    console.warn(
+      "Worker unavailable. Using fallback:",
+      error.message
+    );
+
+    destroyWorker();
+
+    await initializeFallback();
+  }
+}
+
+/* ==========================================================
+   CAMERA START / STOP
+   ========================================================== */
+
+async function startCamera() {
+  if (cameraRunning || cameraStarting) return;
+
+  if (
+    !window.isSecureContext ||
+    !navigator.mediaDevices?.getUserMedia
+  ) {
+    message("Camera requires HTTPS or localhost.");
+    return;
+  }
+
+  cameraStarting = true;
+
+  const generation = ++cameraGeneration;
+
+  $("cameraBtn").disabled = true;
+  $("startHero").disabled = true;
+
+  message("Requesting camera permission...");
+
+  try {
+    const acquiredStream =
+      await navigator.mediaDevices.getUserMedia({
+        video: {
+          facingMode: "user",
+
+          width: {
+            ideal: 640
+          },
+
+          height: {
+            ideal: 480
+          },
+
+          frameRate: {
+            ideal: 30,
+            max: 30
+          }
+        },
+
+        audio: false
+      });
+
+    if (generation !== cameraGeneration) {
+      acquiredStream.getTracks().forEach(t => t.stop());
+      return;
+    }
+
+    stream = acquiredStream;
+    video.srcObject = stream;
+
+    await video.play();
+
+    message("Loading optimized hand tracking...");
+
+    await initializeTracking();
+
+    if (generation !== cameraGeneration) return;
+
+    cameraRunning = true;
+    cameraStarting = false;
+
+    lastVideoTime = -1;
+    lastInferenceTime = 0;
+    trackingMs = 0;
+    lastResultTime = 0;
+
+    video.style.display = showVideo ? "block" : "none";
+
+    $("cameraDot").classList.add("on");
+    $("cameraStatus").textContent = "Camera on";
+    $("cameraBtn").textContent = "Stop Camera";
+
+    for (const track of stream.getVideoTracks()) {
+      track.onended = () => {
+        stopCamera();
+        message("Camera disconnected.");
+      };
+    }
+
+    updateUI();
+
+    message(
+      `Tracking ready · ${trackingBackend} · Pinch both hands.`
+    );
+
+  } catch (error) {
+    if (generation !== cameraGeneration) return;
+
+    stopCamera();
+
+    if (error.name === "NotAllowedError") {
+      message("Camera permission denied.");
+
+    } else if (error.name === "NotFoundError") {
+      message("No webcam found. Use Create Mode instead.");
+
+    } else {
+      message("Camera error: " + error.message);
+    }
+
+  } finally {
+    if (generation === cameraGeneration) {
+      cameraStarting = false;
+
+      $("cameraBtn").disabled = false;
+      $("startHero").disabled = false;
+    }
+  }
+}
+
+function stopCamera() {
+  cameraGeneration++;
+
+  cameraRunning = false;
+  cameraStarting = false;
+
+  if (stream) {
+    for (const track of stream.getTracks()) {
+      track.onended = null;
+      track.stop();
+    }
+  }
+
+  stream = null;
+
+  video.srcObject = null;
+  video.style.display = "none";
+
+  destroyWorker();
+
+  if (fallbackLandmarker) {
+    try {
+      fallbackLandmarker.close();
+    } catch {}
+
+    fallbackLandmarker = null;
+  }
+
+  hands = [];
+  draft = null;
+  gestureLocked = false;
+
+  trackingBackend = "OFF";
+
+  $("cameraDot").classList.remove("on");
+  $("cameraStatus").textContent = "Camera off";
+  $("cameraBtn").textContent = "Start Camera";
+  $("cameraBtn").disabled = false;
+  $("startHero").disabled = false;
+  $("speedStatus").textContent = "Tracking off";
+
+  updateUI();
+}
+
+$("cameraBtn").onclick = () => {
+  if (cameraRunning || cameraStarting) {
+    stopCamera();
+    message("Camera stopped.");
+
+  } else {
+    startCamera();
+  }
+};
+
+$("startHero").onclick = startCamera;
+
+/* ==========================================================
+   TRACKING PERFORMANCE DISPLAY
+   ========================================================== */
+
+function updateTrackingPerformance(ms) {
+  trackingMs = trackingMs
+    ? trackingMs * 0.85 + ms * 0.15
+    : ms;
+
+  const now = performance.now();
+
+  // Avoid updating DOM on every inference frame.
+  if (now - lastResultTime > 400) {
+    $("speedStatus").textContent =
+      `${trackingMs.toFixed(0)} ms · ${trackingBackend}`;
+
+    lastResultTime = now;
+  }
+}
+
+/* ==========================================================
+   LOW-RESOLUTION FRAME CAPTURE
+
+   Only one frame is allowed in flight.
+   Old frames are skipped instead of queued.
+   ========================================================== */
+
+async function sendTrackingFrame(now) {
+  if (
+    !cameraRunning ||
+    inferenceBusy ||
+    switchingBackend ||
+    video.readyState < 2 ||
+    !video.videoWidth ||
+    !video.videoHeight
+  ) {
+    return;
+  }
+
+  if (video.currentTime === lastVideoTime) return;
+
+  if (
+    now - lastInferenceTime <
+    MIN_TRACKING_INTERVAL
+  ) {
+    return;
+  }
+
+  const targetWidth = Math.min(
+    TRACKING_WIDTH,
+    video.videoWidth
+  );
+
+  const targetHeight = Math.max(
+    1,
+    Math.round(
+      targetWidth *
+      video.videoHeight /
+      video.videoWidth
+    )
+  );
+
+  if (
+    inferenceCanvas.width !== targetWidth ||
+    inferenceCanvas.height !== targetHeight
+  ) {
+    inferenceCanvas.width = targetWidth;
+    inferenceCanvas.height = targetHeight;
+  }
+
+  lastVideoTime = video.currentTime;
+  lastInferenceTime = now;
+
+  const generation = cameraGeneration;
+
+  try {
+    inferenceCtx.drawImage(
+      video,
+      0,
+      0,
+      targetWidth,
+      targetHeight
+    );
+
+    if (trackingWorker) {
+      inferenceBusy = true;
+
+      const bitmap = await createImageBitmap(
+        inferenceCanvas
+      );
+
+      if (
+        !cameraRunning ||
+        generation !== cameraGeneration ||
+        !trackingWorker
+      ) {
+        bitmap.close();
+        inferenceBusy = false;
+        return;
+      }
+
+      trackingWorker.postMessage({
+        type: "FRAME",
+        bitmap,
+        timestamp: now
+      }, [bitmap]);
+
+      return;
+    }
+
+    if (fallbackLandmarker) {
+      const start = performance.now();
+
+      const result =
+        fallbackLandmarker.detectForVideo(
+          inferenceCanvas,
+          now
+        );
+
+      updateTrackingPerformance(
+        performance.now() - start
+      );
+
+      processHands(result.landmarks || [], now);
+    }
+
+  } catch (error) {
+    inferenceBusy = false;
+
+    console.error("Frame processing error:", error);
+
+    if (trackingWorker && cameraRunning) {
+      switchToMainThread(error.message);
+    } else if (cameraRunning) {
+      stopCamera();
+      message("Tracking error. Restart the camera.");
+    }
+  }
+}
+
+/* ==========================================================
+   VIDEO TO STAGE COORDINATES
+
+   Match mirrored object-fit: cover.
+   Tracking uses the original camera aspect ratio.
+   ========================================================== */
+
+function videoToStage(point) {
+  const vw = video.videoWidth || 640;
+  const vh = video.videoHeight || 480;
+
+  const scale = Math.max(
+    W / vw,
+    H / vh
+  );
+
+  const displayW = vw * scale;
+  const displayH = vh * scale;
+
+  const offsetX = (W - displayW) / 2;
+  const offsetY = (H - displayH) / 2;
+
+  return {
+    x: (
+      offsetX + (1 - point.x) * displayW
+    ) / W,
+
+    y: (
+      offsetY + point.y * displayH
+    ) / H
+  };
+}
+
+function smoothPoint(a, b, alpha) {
+  return {
+    x: a.x + (b.x - a.x) * alpha,
+    y: a.y + (b.y - a.y) * alpha
+  };
+}
+
+/* ==========================================================
+   HAND TRACKING AND GESTURES
+   ========================================================== */
+
+function processHands(landmarks, now) {
+  const detected = landmarks.slice(0, 2);
+
+  const oldHands = [...hands];
+  const used = new Set();
+  const updated = [];
+
+  for (const handLandmarks of detected) {
+    const points = handLandmarks.map(videoToStage);
+    const wrist = points[0];
+
+    let match = null;
+    let bestDistance = 0.25;
+
+    for (const old of oldHands) {
+      if (used.has(old.id)) continue;
+
+      const d = distance(
+        old.points[0],
+        wrist
+      );
+
+      if (d < bestDistance) {
+        bestDistance = d;
+        match = old;
+      }
+    }
+
+    if (match) used.add(match.id);
+
+    const dt = match
+      ? clamp(
+          (now - match.time) / 1000,
+          0.008,
+          0.2
+        )
+      : 0.033;
+
+    // Fast smoothing to reduce lag.
+    const alpha =
+      1 - Math.exp(-dt / SMOOTHING_SECONDS);
+
+    const smoothed = match
+      ? points.map((p, i) =>
+          smoothPoint(
+            match.points[i],
+            p,
+            alpha
+          )
+        )
+      : points;
+
+    const thumb = smoothed[4];
+    const index = smoothed[8];
+
+    const palmWidth = Math.max(
+      distance(smoothed[5], smoothed[17]),
+      0.025
+    );
+
+    const pinchRatio =
+      distance(thumb, index) / palmWidth;
+
+    const pinching = match?.pinching
+      ? pinchRatio < 0.52
+      : pinchRatio < 0.30;
+
+    const previous = match
+      ? match.points[8]
+      : null;
+
+    const speed = previous
+      ? distance(previous, index) / dt
+      : 0;
+
+    const trail = match
+      ? [...match.trail]
+      : [];
+
+    trail.push({
+      ...index,
+      time: now
+    });
+
+    while (trail.length > 8) {
+      trail.shift();
+    }
+
+    updated.push({
+      id: match ? match.id : nextHandId++,
+      points: smoothed,
+      previous,
+      pinching,
+      speed,
+      time: now,
+      trail
+    });
+  }
+
+  hands = updated;
+
+  const bothPinching =
+    hands.length === 2 &&
+    hands.every(h => h.pinching);
+
+  if (bothPinching) {
+    const a = midpoint(
+      hands[0].points[4],
+      hands[0].points[8]
+    );
+
+    const b = midpoint(
+      hands[1].points[4],
+      hands[1].points[8]
+    );
+
+    const boundA = {
+      x: clamp(a.x, 0, 1),
+      y: clamp(a.y, 0, 1)
+    };
+
+    const boundB = {
+      x: clamp(b.x, 0, 1),
+      y: clamp(b.y, 0, 1)
+    };
+
+    if (!gestureLocked) {
+      draft = {
+        a: boundA,
+        b: boundB
+      };
+
+      gestureLocked = true;
+
+      message("Stretch the string · Release to place.");
+
+    } else if (draft) {
+      draft.a = boundA;
+      draft.b = boundB;
+    }
+
+  } else if (draft) {
+    if (hands.length === 2) {
+      addString(draft.a, draft.b);
+    } else {
+      message("Gesture cancelled. Keep both hands visible.");
+    }
+
+    draft = null;
+  }
+
+  const wasLocked = gestureLocked;
+
+  if (
+    hands.length === 0 ||
+    hands.every(h => !h.pinching)
+  ) {
+    gestureLocked = false;
+  }
+
+  // Suppress plucks during creation and release.
+  if (!draft && !gestureLocked && !wasLocked) {
+    for (const hand of hands) {
+      if (hand.previous && !hand.pinching) {
+        detectPlucks(
+          hand.previous,
+          hand.points[8],
+          hand.speed,
+          "hand-" + hand.id,
+          now
+        );
+      }
+    }
+  }
+
+  updateUI();
+}
+
+/* ==========================================================
+   SEGMENT COLLISION DETECTION
+   ========================================================== */
+
+function intersectSegments(a, b, c, d) {
+  const rx = b.x - a.x;
+  const ry = b.y - a.y;
+
+  const sx = d.x - c.x;
+  const sy = d.y - c.y;
+
+  const denominator =
+    rx * sy - ry * sx;
+
+  if (Math.abs(denominator) < 1e-9) {
+    return null;
+  }
+
+  const qx = c.x - a.x;
+  const qy = c.y - a.y;
+
+  const t =
+    (qx * sy - qy * sx) / denominator;
+
+  const u =
+    (qx * ry - qy * rx) / denominator;
+
+  if (
+    t > 0 &&
+    t <= 1 &&
+    u >= 0 &&
+    u <= 1
+  ) {
+    return {
+      x: a.x + t * rx,
+      y: a.y + t * ry,
+      along: u
+    };
+  }
+
+  return null;
+}
+
+function detectPlucks(
+  previous,
+  current,
+  speed,
+  fingerId,
+  now
+) {
+  if (speed < 0.035) return;
+
+  for (const s of strings) {
+    const hit = intersectSegments(
+      previous,
+      current,
+      s.a,
+      s.b
+    );
+
+    if (!hit) continue;
+
+    const last =
+      s.cooldowns.get(fingerId) ?? -Infinity;
+
+    if (now - last < 160) continue;
+
+    s.cooldowns.set(fingerId, now);
+    s.lastPluck = now;
+    s.vibration = clamp(speed * 10, 3, 22);
+
+    playNote(s.note, speed);
+
+    emitParticles(
+      hit,
+      s.color,
+      speed
+    );
+
+    message(`♪ ${s.note.name}`);
+  }
+}
+
+/* ==========================================================
+   MOUSE AND TOUCH MODE
+   ========================================================== */
+
+$("modeBtn").onclick = () => {
+  pointerMode =
+    pointerMode === "play"
+      ? "create"
+      : "play";
+
+  pointerDraft = null;
+  pointerPrevious = null;
+
+  $("modeBtn").textContent =
+    pointerMode === "play"
+      ? "Play Mode"
+      : "Create Mode";
+
+  canvas.style.cursor =
+    pointerMode === "create"
+      ? "crosshair"
+      : "default";
+
+  message(
+    pointerMode === "create"
+      ? "Drag across the stage to create a string."
+      : "Sweep across strings to play."
+  );
+};
+
+function pointerPosition(event) {
+  const rect = canvas.getBoundingClientRect();
+
+  return toNormalized(
+    event.clientX - rect.left,
+    event.clientY - rect.top
+  );
+}
+
+canvas.addEventListener("pointerdown", event => {
+  const p = pointerPosition(event);
+
+  if (
+    pointerMode === "create" ||
+    event.shiftKey
+  ) {
+    pointerDraft = {
+      a: p,
+      b: p,
+      pointerId: event.pointerId
+    };
+
+    canvas.setPointerCapture(event.pointerId);
+
+  } else {
+    pointerPrevious = p;
+    pointerTime = performance.now();
+
+    if (event.pointerType !== "mouse") {
+      canvas.setPointerCapture(event.pointerId);
+    }
+  }
+});
+
+canvas.addEventListener("pointermove", event => {
+  const p = pointerPosition(event);
+  const now = performance.now();
+
+  if (pointerDraft) {
+    if (
+      event.pointerId === pointerDraft.pointerId
+    ) {
+      pointerDraft.b = p;
+    }
+
+    return;
+  }
+
+  if (pointerMode !== "play") return;
+
+  if (
+    event.pointerType !== "mouse" &&
+    !event.buttons
+  ) {
+    return;
+  }
+
+  if (pointerPrevious) {
+    const dt = Math.max(
+      (now - pointerTime) / 1000,
+      0.008
+    );
+
+    const speed =
+      distance(pointerPrevious, p) / dt;
+
+    detectPlucks(
+      pointerPrevious,
+      p,
+      speed,
+      "pointer-" + event.pointerId,
+      now
+    );
+  }
+
+  pointerPrevious = p;
+  pointerTime = now;
+});
+
+canvas.addEventListener("pointerup", event => {
+  if (
+    pointerDraft &&
+    pointerDraft.pointerId === event.pointerId
+  ) {
+    pointerDraft.b = pointerPosition(event);
+
+    addString(
+      pointerDraft.a,
+      pointerDraft.b
+    );
+
+    pointerDraft = null;
+  }
+
+  if (event.pointerType !== "mouse") {
+    pointerPrevious = null;
+  }
+});
+
+canvas.addEventListener("pointercancel", () => {
+  pointerDraft = null;
+  pointerPrevious = null;
+});
+
+canvas.addEventListener("pointerleave", () => {
+  if (!pointerDraft) {
+    pointerPrevious = null;
+  }
+});
+
+/* ==========================================================
+   PARTICLES
+   Limited count for performance.
+   ========================================================== */
+
+function emitParticles(p, color, speed) {
+  const pos = toPixels(p);
+
+  const count = Math.round(
+    clamp(6 + speed * 6, 6, 16)
+  );
+
+  for (let i = 0; i < count; i++) {
+    const angle = Math.random() * Math.PI * 2;
+    const velocity = 25 + Math.random() * 110;
+
+    particles.push({
+      x: pos.x,
+      y: pos.y,
+
+      vx: Math.cos(angle) * velocity,
+      vy: Math.sin(angle) * velocity,
+
+      life: 0.4 + Math.random() * 0.4,
+      size: 1 + Math.random() * 2,
+      color
+    });
+  }
+
+  if (particles.length > 200) {
+    particles.splice(
+      0,
+      particles.length - 200
+    );
+  }
+}
+
+function drawParticles(dt) {
+  if (!particles.length) return;
+
+  ctx.save();
+
+  ctx.globalCompositeOperation = "lighter";
+
+  particles = particles.filter(
+    p => p.life > 0
+  );
+
+  for (const p of particles) {
+    p.life -= dt;
+
+    p.x += p.vx * dt;
+    p.y += p.vy * dt;
+
+    p.vx *= Math.exp(-2 * dt);
+    p.vy *= Math.exp(-2 * dt);
+
+    ctx.globalAlpha = clamp(
+      p.life / 0.8,
+      0,
+      1
+    );
+
+    ctx.fillStyle = p.color;
+
+    ctx.beginPath();
+
+    ctx.arc(
+      p.x,
+      p.y,
+      p.size,
+      0,
+      Math.PI * 2
+    );
+
+    ctx.fill();
+  }
+
+  ctx.restore();
+}
+
+/* ==========================================================
+   BACKGROUND GRID
+
+   Cached offscreen to avoid redrawing the grid geometry.
+   ========================================================== */
+
+const backgroundCanvas =
+  document.createElement("canvas");
+
+function rebuildBackground() {
+  backgroundCanvas.width = Math.ceil(W);
+  backgroundCanvas.height = Math.ceil(H);
+
+  const bg = backgroundCanvas.getContext("2d");
+
+  bg.strokeStyle = "rgba(130, 170, 255, 0.06)";
+  bg.lineWidth = 1;
+
+  const spacing = 48;
+
+  bg.beginPath();
+
+  for (let x = 0; x < W; x += spacing) {
+    bg.moveTo(x, 0);
+    bg.lineTo(x, H);
+  }
+
+  for (let y = 0; y < H; y += spacing) {
+    bg.moveTo(0, y);
+    bg.lineTo(W, y);
+  }
+
+  bg.stroke();
+
+  bg.fillStyle = "rgba(160, 210, 255, 0.28)";
+
+  for (let i = 0; i < 45; i++) {
+    const x =
+      ((i * 173.31 + 29) % 1000) /
+      1000 * W;
+
+    const y =
+      ((i * 287.17 + 91) % 1000) /
+      1000 * H;
+
+    bg.beginPath();
+
+    bg.arc(
+      x,
+      y,
+      1.1,
+      0,
+      Math.PI * 2
+    );
+
+    bg.fill();
+  }
+}
+
+let backgroundW = 0;
+let backgroundH = 0;
+
+function drawBackground() {
+  if (
+    backgroundW !== W ||
+    backgroundH !== H
+  ) {
+    rebuildBackground();
+
+    backgroundW = W;
+    backgroundH = H;
+  }
+
+  ctx.drawImage(
+    backgroundCanvas,
+    0,
+    0,
+    W,
+    H
+  );
+}
+
+/* ==========================================================
+   STRING RENDERING
+
+   Reduced shadow passes for smoother animation.
+   ========================================================== */
+
+function drawString(s, now, isDraft = false) {
+  const a = toPixels(s.a);
+  const b = toPixels(s.b);
+
+  const dx = b.x - a.x;
+  const dy = b.y - a.y;
+
+  const len = Math.hypot(dx, dy);
+
+  if (len < 1) return;
+
+  const nx = -dy / len;
+  const ny = dx / len;
+
+  const color = s.color || "#67efff";
+
+  const elapsed =
+    (now - (s.lastPluck || 0)) / 1000;
+
+  const amp = isDraft
+    ? 0
+    : (s.vibration || 0) *
+      Math.exp(-elapsed * 5);
+
+  const segments =
+    amp > 0.2 ? 24 : 1;
+
+  function trace() {
+    ctx.beginPath();
+
+    for (let i = 0; i <= segments; i++) {
+      const t = i / segments;
+
+      const wave =
+        amp *
+        Math.sin(Math.PI * t) *
+        Math.sin(elapsed * 85) *
+        Math.sin(Math.PI * t * 2 + elapsed * 12);
+
+      const x =
+        a.x + dx * t + nx * wave;
+
+      const y =
+        a.y + dy * t + ny * wave;
+
+      if (i === 0) {
+        ctx.moveTo(x, y);
+      } else {
+        ctx.lineTo(x, y);
+      }
+    }
+  }
+
+  ctx.save();
+
+  ctx.lineCap = "round";
+  ctx.lineJoin = "round";
+
+  ctx.strokeStyle = color;
+  ctx.lineWidth = 2.5;
+  ctx.shadowColor = color;
+  ctx.shadowBlur = 10;
+
+  trace();
+  ctx.stroke();
+
+  ctx.shadowBlur = 0;
+  ctx.strokeStyle = "#e6faff";
+  ctx.lineWidth = 0.8;
+
+  trace();
+  ctx.stroke();
+
+  ctx.fillStyle = color;
+
+  for (const p of [a, b]) {
+    ctx.beginPath();
+
+    ctx.arc(
+      p.x,
+      p.y,
+      3.4,
+      0,
+      Math.PI * 2
+    );
+
+    ctx.fill();
+  }
+
+  const note =
+    s.note || getPitch(s.a, s.b);
+
+  const mx =
+    (a.x + b.x) / 2 + nx * 15;
+
+  const my =
+    (a.y + b.y) / 2 + ny * 15;
+
+  ctx.font = "600 11px system-ui";
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+
+  const tw =
+    ctx.measureText(note.name).width;
+
+  ctx.fillStyle = "rgba(5, 10, 24, 0.8)";
+
+  ctx.beginPath();
+
+  if (ctx.roundRect) {
+    ctx.roundRect(
+      mx - tw / 2 - 6,
+      my - 9,
+      tw + 12,
+      18,
+      6
+    );
+
+  } else {
+    ctx.rect(
+      mx - tw / 2 - 6,
+      my - 9,
+      tw + 12,
+      18
+    );
+  }
+
+  ctx.fill();
+
+  ctx.fillStyle = color;
+  ctx.fillText(note.name, mx, my);
+
+  ctx.restore();
+}
+
+/* ==========================================================
+   HAND LANDMARK RENDERING
+   ========================================================== */
+
+const HAND_CONNECTIONS = [
+  [0,1], [1,2], [2,3], [3,4],
+
+  [0,5], [5,6], [6,7], [7,8],
+
+  [5,9], [9,10], [10,11], [11,12],
+
+  [9,13], [13,14], [14,15], [15,16],
+
+  [13,17], [0,17], [17,18], [18,19], [19,20]
+];
+
+function drawHand(hand, now) {
+  const points =
+    hand.points.map(toPixels);
+
+  ctx.save();
+
+  if (showLandmarks) {
+    ctx.strokeStyle =
+      "rgba(103, 239, 255, 0.55)";
+
+    ctx.lineWidth = 1.3;
+
+    ctx.beginPath();
+
+    for (const [a, b] of HAND_CONNECTIONS) {
+      ctx.moveTo(
+        points[a].x,
+        points[a].y
+      );
+
+      ctx.lineTo(
+        points[b].x,
+        points[b].y
+      );
+    }
+
+    ctx.stroke();
+
+    ctx.fillStyle = "#80ecff";
+
+    for (const p of points) {
+      ctx.beginPath();
+
+      ctx.arc(
+        p.x,
+        p.y,
+        2,
+        0,
+        Math.PI * 2
+      );
+
+      ctx.fill();
+    }
+  }
+
+  if (hand.trail.length > 1) {
+    ctx.strokeStyle = "#67efff";
+    ctx.lineWidth = 2;
+
+    for (
+      let i = 1;
+      i < hand.trail.length;
+      i++
+    ) {
+      const a = toPixels(hand.trail[i - 1]);
+      const b = toPixels(hand.trail[i]);
+
+      ctx.globalAlpha =
+        (i / hand.trail.length) *
+        clamp(
+          1 - (now - hand.trail[i].time) / 250,
+          0,
+          0.65
+        );
+
+      ctx.beginPath();
+
+      ctx.moveTo(a.x, a.y);
+      ctx.lineTo(b.x, b.y);
+
+      ctx.stroke();
+    }
+  }
+
+  ctx.globalAlpha = 1;
+
+  const tip = points[8];
+
+  ctx.strokeStyle = hand.pinching
+    ? "#c99bff"
+    : "#67efff";
+
+  ctx.lineWidth = 2;
+
+  ctx.shadowColor = ctx.strokeStyle;
+  ctx.shadowBlur = 10;
+
+  ctx.beginPath();
+
+  ctx.arc(
+    tip.x,
+    tip.y,
+    8 + Math.sin(now / 160),
+    0,
+    Math.PI * 2
+  );
+
+  ctx.stroke();
+
+  if (hand.pinching) {
+    ctx.shadowBlur = 0;
+    ctx.fillStyle = "#d9b4ff";
+    ctx.font = "600 11px system-ui";
+
+    ctx.fillText(
+      "PINCH",
+      tip.x + 13,
+      tip.y - 10
+    );
+  }
+
+  ctx.restore();
+}
+
+/* ==========================================================
+   MAIN RENDER LOOP
+
+   Rendering stays independent of worker inference.
+   ========================================================== */
+
+function render(now) {
+  if (disposed) return;
+
+  const dt = clamp(
+    (now - previousFrame) / 1000,
+    0,
+    0.05
+  );
+
+  previousFrame = now;
+
+  // This function does not wait for worker inference.
+  if (cameraRunning) {
+    sendTrackingFrame(now);
+  }
+
+  ctx.clearRect(
+    0,
+    0,
+    W,
+    H
+  );
+
+  drawBackground();
+
+  for (const s of strings) {
+    drawString(s, now);
+  }
+
+  if (draft) {
+    drawString({
+      ...draft,
+
+      color: "#b58aff",
+      note: getPitch(draft.a, draft.b)
+
+    }, now, true);
+  }
+
+  if (pointerDraft) {
+    drawString({
+      ...pointerDraft,
+
+      color: "#67efff",
+      note: getPitch(
+        pointerDraft.a,
+        pointerDraft.b
+      )
+
+    }, now, true);
+  }
+
+  for (const hand of hands) {
+    drawHand(hand, now);
+  }
+
+  drawParticles(dt);
+
+  frameId = requestAnimationFrame(render);
+}
+
+/* ==========================================================
+   VIEW CONTROLS
+   ========================================================== */
+
+$("videoBtn").onclick = () => {
+  showVideo = !showVideo;
+
+  video.style.display =
+    cameraRunning && showVideo
+      ? "block"
+      : "none";
+
+  $("videoBtn").textContent = showVideo
+    ? "Camera View On"
+    : "Camera View Off";
+
+  $("videoBtn").classList.toggle(
+    "active",
+    showVideo
+  );
+};
+
+$("landmarkBtn").onclick = () => {
+  showLandmarks = !showLandmarks;
+
+  $("landmarkBtn").textContent =
+    showLandmarks
+      ? "Hands On"
+      : "Hands Off";
+
+  $("landmarkBtn").classList.toggle(
+    "active",
+    showLandmarks
+  );
+};
+
+/* ==========================================================
+   HELP AND FULLSCREEN
+   ========================================================== */
+
+$("helpBtn").onclick = () => {
+  $("helpPanel").hidden =
+    !$("helpPanel").hidden;
+};
+
+$("closeHelp").onclick = () => {
+  $("helpPanel").hidden = true;
+};
+
+$("fullscreenBtn").onclick = async () => {
+  try {
+    if (!document.fullscreenElement) {
+      await $("app").requestFullscreen();
+
+    } else {
+      await document.exitFullscreen();
+    }
+
+  } catch {
+    message("Fullscreen is unavailable in this browser.");
+  }
+};
+
+document.addEventListener(
+  "fullscreenchange",
+  () => {
+    $("fullscreenBtn").textContent =
+      document.fullscreenElement
+        ? "Exit Fullscreen"
+        : "Fullscreen";
+  }
+);
+
+document.addEventListener(
+  "keydown",
+  event => {
+    if (event.key === "Escape") {
+      $("helpPanel").hidden = true;
+
+      pointerDraft = null;
+      draft = null;
+    }
+
+    if (
+      (event.ctrlKey || event.metaKey) &&
+      event.key.toLowerCase() === "z" &&
+      document.activeElement?.tagName !== "INPUT"
+    ) {
+      event.preventDefault();
+
+      $("undoBtn").click();
+    }
+  }
+);
+
+/* ==========================================================
+   CLEANUP
+   ========================================================== */
+
+function cleanup() {
+  disposed = true;
+
+  cancelAnimationFrame(frameId);
+
+  stopCamera();
+  stopVoices();
+
+  if (
+    audio &&
+    audio.state !== "closed"
+  ) {
+    audio.close().catch(() => {});
+  }
+
+  bufferCache.clear();
+
+  resizeObserver.disconnect();
+}
+
+window.addEventListener(
+  "pagehide",
+  cleanup
+);
+
+window.addEventListener(
+  "pageshow",
+  event => {
+    if (event.persisted && disposed) {
+      location.reload();
+    }
+  }
+);
+
+/* ==========================================================
+   START APPLICATION
+   ========================================================== */
+
+updateUI();
+updateVolume();
+
+frameId = requestAnimationFrame(render);
+
+</script>
+</body>
+</html>
