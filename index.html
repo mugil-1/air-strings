@@ -1,9 +1,10 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Air Strings</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Air Strings — Rainbow Edition</title>
 
 <style>
 * {
@@ -12,17 +13,68 @@
 
 :root {
   color-scheme: dark;
-  --cyan: #69eaff;
-  --muted: #a8bad4;
-  --line: #8cb7ff35;
+  --cyan: #63efff;
+  --pink: #ff72d2;
+  --purple: #ac87ff;
+  --text: #eef5ff;
+  --muted: #a5b3ce;
+  --border: rgba(145, 174, 255, .2);
 }
 
 body {
   margin: 0;
-  background: #060a18;
-  color: #eef5ff;
-  font: 15px system-ui, "Segoe UI", sans-serif;
   overflow: hidden;
+  background: #050714;
+  color: var(--text);
+  font-family: "Segoe UI", system-ui, sans-serif;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+button {
+  padding: 10px 15px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  color: var(--text);
+  background: rgba(25, 34, 63, .88);
+  cursor: pointer;
+  transition: background .15s, border-color .15s;
+}
+
+button:hover {
+  border-color: var(--cyan);
+  background: rgba(43, 58, 90, .95);
+}
+
+button:disabled {
+  opacity: .4;
+  cursor: default;
+}
+
+button:focus-visible,
+input:focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: 3px;
+}
+
+.primary {
+  color: #07101e;
+  background: linear-gradient(
+    110deg,
+    #63efff,
+    #a58bff,
+    #ff85d8
+  );
+  border: none;
+  font-weight: 700;
+}
+
+.active {
+  color: var(--cyan);
+  border-color: rgba(99, 239, 255, .55);
 }
 
 #app {
@@ -32,16 +84,16 @@ body {
   overflow: hidden;
   background:
     radial-gradient(
-      ellipse at 15% 25%,
-      #17334b,
-      transparent 55%
+      ellipse at 12% 20%,
+      #183950,
+      transparent 52%
     ),
     radial-gradient(
-      ellipse at 85% 75%,
-      #302047,
+      ellipse at 85% 70%,
+      #362151,
       transparent 50%
     ),
-    #060a18;
+    #050714;
 }
 
 #camera,
@@ -63,10 +115,11 @@ body {
 #shade {
   pointer-events: none;
   background: linear-gradient(
-    #060a18a8,
-    transparent 24%,
-    transparent 73%,
-    #060a18d9
+    to bottom,
+    rgba(5, 7, 20, .85),
+    transparent 25%,
+    transparent 72%,
+    rgba(5, 7, 20, .92)
   );
 }
 
@@ -79,18 +132,28 @@ header {
   top: 0;
   left: 0;
   right: 0;
-  padding: 18px 22px;
   display: flex;
-  align-items: center;
   justify-content: space-between;
+  align-items: center;
+  padding: 18px 24px;
   gap: 12px;
   pointer-events: none;
 }
 
-h1 {
-  font-size: 26px;
-  letter-spacing: -1.5px;
-  margin: 0;
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.logo {
+  width: 46px;
+  height: 46px;
+  display: grid;
+  place-items: center;
+  border-radius: 15px;
+  border: 1px solid var(--border);
+  background: rgba(35, 58, 98, .45);
 }
 
 .eyebrow {
@@ -98,6 +161,12 @@ h1 {
   font-size: 10px;
   letter-spacing: 2px;
   text-transform: uppercase;
+}
+
+h1 {
+  margin: 0;
+  font-size: 26px;
+  letter-spacing: -1.4px;
 }
 
 #stats,
@@ -112,90 +181,58 @@ h1 {
   justify-content: flex-end;
 }
 
-.pill,
-button {
-  border: 1px solid var(--line);
-  background: #101a30e8;
-  color: inherit;
-  border-radius: 12px;
-  padding: 8px 12px;
-  font: inherit;
-}
-
 .pill {
-  font-size: 12px;
-  color: var(--muted);
+  border: 1px solid var(--border);
   border-radius: 30px;
-}
-
-button {
-  cursor: pointer;
-}
-
-button:hover {
-  border-color: var(--cyan);
-}
-
-button:disabled {
-  opacity: .45;
-  cursor: default;
-}
-
-button:focus-visible,
-input:focus-visible {
-  outline: 2px solid var(--cyan);
-  outline-offset: 3px;
-}
-
-.primary {
-  background: linear-gradient(
-    110deg,
-    #69eaff,
-    #a697ff
-  );
-  color: #071022;
-  font-weight: 700;
-  border: 0;
-}
-
-.active {
-  color: var(--cyan);
-  border-color: #69eaff80;
+  background: rgba(12, 21, 42, .86);
+  padding: 7px 11px;
+  color: var(--muted);
+  font-size: 12px;
 }
 
 #intro {
   position: absolute;
-  top: 40%;
+  top: 39%;
   left: 50%;
   transform: translate(-50%, -50%);
+  width: min(520px, 90%);
   text-align: center;
-  width: min(500px, 90%);
   pointer-events: none;
 }
 
 #intro h2 {
-  font-size: clamp(38px, 7vw, 80px);
+  font-size: clamp(42px, 7vw, 86px);
   letter-spacing: -.07em;
   line-height: 1;
-  margin: 10px 0;
-  color: #c4eaff;
+  margin: 12px 0;
+  background: linear-gradient(
+    110deg,
+    #ffffff,
+    #62edff,
+    #be91ff,
+    #ff89cf
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 
 #intro p {
   color: var(--muted);
+  line-height: 1.6;
 }
 
 #dock {
   position: absolute;
-  bottom: 14px;
+  bottom: 15px;
   left: 50%;
   transform: translateX(-50%);
-  width: min(960px, calc(100% - 24px));
-  padding: 13px;
-  border: 1px solid var(--line);
-  border-radius: 20px;
-  background: #10182bed;
-  box-shadow: 0 10px 40px #0005;
+  width: min(1000px, calc(100% - 24px));
+  padding: 14px;
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  background: rgba(12, 19, 39, .94);
+  box-shadow: 0 12px 40px #0006;
 }
 
 .row {
@@ -205,7 +242,12 @@ input:focus-visible {
 .row + .row {
   margin-top: 10px;
   padding-top: 10px;
-  border-top: 1px solid var(--line);
+  border-top: 1px solid var(--border);
+}
+
+.small {
+  padding: 7px 10px;
+  font-size: 12px;
 }
 
 label,
@@ -214,28 +256,28 @@ label,
   color: var(--muted);
 }
 
-input {
+input[type="range"] {
   width: 90px;
   accent-color: var(--cyan);
 }
 
 #message {
   text-align: center;
-  margin-top: 8px;
+  margin-top: 9px;
   min-height: 16px;
 }
 
 #help {
   position: absolute;
-  right: 16px;
   top: 85px;
-  width: min(330px, calc(100% - 32px));
-  max-height: 55%;
+  right: 16px;
+  width: min(340px, calc(100% - 32px));
+  max-height: 60%;
   overflow: auto;
-  background: #111a30;
-  border: 1px solid var(--line);
-  border-radius: 16px;
-  padding: 16px;
+  background: #10182e;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 18px;
   line-height: 1.6;
 }
 
@@ -243,14 +285,18 @@ input {
   display: none !important;
 }
 
-@media (max-width: 600px) {
+@media (max-width: 650px) {
   header {
     padding: 10px;
     align-items: flex-start;
   }
 
+  .logo {
+    display: none;
+  }
+
   h1 {
-    font-size: 20px;
+    font-size: 19px;
   }
 
   .pill {
@@ -261,6 +307,7 @@ input {
   #dock {
     bottom: 6px;
     padding: 8px;
+    border-radius: 15px;
   }
 
   .row {
@@ -273,7 +320,7 @@ input {
   }
 
   #intro {
-    top: 34%;
+    top: 32%;
   }
 }
 </style>
@@ -286,76 +333,166 @@ input {
   <video
     id="camera"
     autoplay
-    playsinline
     muted
+    playsinline
   ></video>
 
   <div id="shade"></div>
 
   <canvas
     id="canvas"
-    aria-label="Interactive harp stage"
+    aria-label="Air Strings interactive instrument"
   ></canvas>
 
   <header>
-    <div>
-      <div class="eyebrow">Spatial instrument</div>
-      <h1>Air Strings</h1>
+
+    <div class="brand">
+
+      <div class="logo">
+
+        <svg
+          width="32"
+          height="32"
+          viewBox="0 0 32 32"
+          fill="none"
+          stroke-width="1.8"
+        >
+
+          <defs>
+            <linearGradient
+              id="logoGradient"
+              x1="0"
+              y1="0"
+              x2="1"
+              y2="1"
+            >
+              <stop offset="0%" stop-color="#63efff"/>
+              <stop offset="50%" stop-color="#ac87ff"/>
+              <stop offset="100%" stop-color="#ff72d2"/>
+            </linearGradient>
+          </defs>
+
+          <g stroke="url(#logoGradient)">
+
+            <path d="M4 26 L8 5 L28 26 Z"/>
+
+            <path
+              d="
+                M11 9 L10 26
+                M15 13 L15 26
+                M19 17 L20 26
+                M23 21 L24 26
+              "
+            />
+
+          </g>
+
+        </svg>
+
+      </div>
+
+      <div>
+        <div class="eyebrow">
+          Rainbow Instrument
+        </div>
+
+        <h1>Air Strings</h1>
+      </div>
+
     </div>
 
     <div id="stats">
-      <span class="pill" id="camStat">
+
+      <span class="pill" id="cameraStatus">
         Camera off
       </span>
 
-      <span class="pill" id="handStat">
+      <span class="pill" id="handStatus">
         0 hands
       </span>
 
-      <span class="pill" id="latStat">
+      <span class="pill" id="latencyStatus">
         Tracking off
       </span>
 
-      <span class="pill" id="strStat">
+      <span class="pill" id="stringStatus">
         0 strings
       </span>
+
     </div>
+
   </header>
 
   <section id="intro">
-    <div class="eyebrow">Gesture music studio</div>
+
+    <div class="eyebrow">
+      Gesture Music Studio
+    </div>
 
     <h2>Play the air.</h2>
 
     <p>
-      Pinch with both hands to place a string.
-      Sweep a fingertip across it to play.
+      Create rainbow strings with two hands.
+      Sweep your fingers through them to make music.
     </p>
+
   </section>
 
   <aside id="help" hidden>
+
     <strong>How to play</strong>
 
     <ol>
-      <li>Start the camera and enable sound.</li>
-      <li>Pinch thumb and index finger on both hands.</li>
-      <li>Stretch and release to place a string.</li>
-      <li>Sweep an index finger across it to pluck.</li>
+
+      <li>Click Start Camera.</li>
+
+      <li>Click Enable Sound.</li>
+
+      <li>
+        Pinch your thumb and index finger
+        on both hands.
+      </li>
+
+      <li>
+        Move your hands apart to stretch
+        a rainbow string.
+      </li>
+
+      <li>
+        Release the pinch to place it.
+      </li>
+
+      <li>
+        Sweep your index fingertip across
+        the string to play.
+      </li>
+
     </ol>
 
     <p>
-      Mouse and touch work too. Select Create Mode
-      and drag to place a string. Switch to Play Mode
-      to sweep across it.
+      Long strings produce lower notes.
+      Fast sweeps produce brighter, louder sounds.
     </p>
 
-    <button id="closeHelp">Close</button>
+    <p>
+      For mouse or touch, select Create Mode
+      and drag. Switch to Play Mode to pluck.
+    </p>
+
+    <button id="closeHelp">
+      Close
+    </button>
+
   </aside>
 
   <section id="dock">
 
     <div class="row">
-      <button id="camBtn" class="primary">
+
+      <button
+        id="cameraBtn"
+        class="primary"
+      >
         Start Camera
       </button>
 
@@ -378,11 +515,14 @@ input {
       <button id="helpBtn">
         Help
       </button>
+
     </div>
 
     <div class="row">
+
       <label>
         Volume
+
         <input
           id="volume"
           type="range"
@@ -392,108 +532,147 @@ input {
         >
       </label>
 
-      <button id="muteBtn">
+      <button
+        id="muteBtn"
+        class="small"
+      >
         Mute
       </button>
 
-      <button id="revBtn" class="active">
+      <button
+        id="reverbBtn"
+        class="small active"
+      >
         Reverb On
       </button>
 
-      <button id="viewBtn" class="active">
+      <button
+        id="videoBtn"
+        class="small active"
+      >
         Video On
       </button>
 
-      <button id="handsBtn" class="active">
+      <button
+        id="handsBtn"
+        class="small active"
+      >
         Hands On
       </button>
 
-      <button id="qualityBtn">
-        Tracking: Balanced
+      <button
+        id="qualityBtn"
+        class="small"
+      >
+        Tracking: Fast
       </button>
 
-      <button id="fullBtn">
+      <button
+        id="fullBtn"
+        class="small"
+      >
         Fullscreen
       </button>
+
     </div>
 
-    <div id="message" role="status">
+    <div
+      id="message"
+      role="status"
+    >
       Start the camera or use Create Mode.
     </div>
 
   </section>
+
 </main>
 
 <script type="module">
 
 /* =========================================================
-   AIR STRINGS
+   AIR STRINGS — RAINBOW EDITION
 
-   Single HTML file
-
-   Features:
+   Features
    - MediaPipe Hand Landmarker
-   - Web Worker inference
-   - GPU / CPU fallback
-   - Adaptive hand smoothing
-   - Motion prediction
-   - Two-hand pinch gestures
-   - Floating musical strings
+   - Background Web Worker
+   - Fresh frame processing
+   - Adaptive hand filtering
+   - Bounded motion prediction
+   - Rainbow neon strings
+   - Cached static graphics
    - Karplus–Strong synthesis
-   - Canvas 2D rendering
+   - Mouse and touch support
    ========================================================= */
 
-const $ = id => document.getElementById(id);
+const $ = id =>
+  document.getElementById(id);
 
 const video = $("camera");
+
 const canvas = $("canvas");
-const ctx = canvas.getContext("2d");
+
+const ctx = canvas.getContext(
+  "2d",
+  {
+    alpha: true
+  }
+);
 
 const clamp = (x, a, b) =>
   Math.max(a, Math.min(b, x));
 
-const dist = (a, b) =>
-  Math.hypot(a.x - b.x, a.y - b.y);
+const distance = (a, b) =>
+  Math.hypot(
+    a.x - b.x,
+    a.y - b.y
+  );
 
-const mid = (a, b) => ({
+const midpoint = (a, b) => ({
   x: (a.x + b.x) / 2,
   y: (a.y + b.y) / 2
 });
 
-const msg = text => {
+function message(text) {
   $("message").textContent = text;
-};
+}
 
 /* =========================================================
-   MEDIAPIPE SETTINGS
+   SETTINGS
    ========================================================= */
 
-const BASE =
+const MP_BASE =
   "https://cdn.jsdelivr.net/npm/" +
   "@mediapipe/tasks-vision@0.10.14";
 
-const MODEL =
+const MODEL_URL =
   "https://storage.googleapis.com/" +
   "mediapipe-models/hand_landmarker/" +
-  "hand_landmarker/float16/1/hand_landmarker.task";
+  "hand_landmarker/float16/1/" +
+  "hand_landmarker.task";
 
-/*
-   Tracking resolutions:
+const TRACKING_WIDTHS = [
+  320,
+  384,
+  512
+];
 
-   Balanced  = 384
-   Low load  = 320
-   Detailed  = 512
-
-   Lower resolution reduces processing work.
-*/
-
-const widths = [384, 320, 512];
-
-const qualityNames = [
+const TRACKING_NAMES = [
+  "Fast",
   "Balanced",
-  "Low load",
   "Detailed"
 ];
+
+let quality = 0;
+
+// Maximum visual prediction.
+// Prediction is used only for drawing.
+const MAX_PREDICTION_SECONDS = .035;
+
+// Maximum tracking gap before resetting a hand.
+const MAX_HAND_GAP = 180;
+
+// Limit visual prediction displacement.
+const MAX_PREDICTION_DISTANCE = .04;
 
 /* =========================================================
    APPLICATION STATE
@@ -501,6 +680,7 @@ const qualityNames = [
 
 let W = 1;
 let H = 1;
+let DPR = 1;
 
 let stream = null;
 
@@ -514,123 +694,148 @@ let workerURL = null;
 
 let localTask = null;
 
+let switching = false;
 let busy = false;
 
-let lastVideo = -1;
-let lastStamp = -1;
-
-let backend = "OFF";
-let quality = 0;
-
-let latency = 0;
-let inferMs = 0;
-let lastStat = 0;
+let lastVideoTime = -1;
+let lastTimestamp = -1;
 
 let videoCallback = 0;
+
+let backend = "OFF";
+
+let inferenceMs = 0;
+let processingAge = 0;
+let lastStatUpdate = 0;
 
 let hands = [];
 let strings = [];
 let history = [];
 
 let draft = null;
-let locked = false;
+let gestureLocked = false;
 
 let pointerDraft = null;
-let prevPointer = null;
+let pointerPrevious = null;
 let pointerTime = 0;
 
-let mode = "play";
+let pointerMode = "play";
 
 let showVideo = true;
 let showHands = true;
 
-let nextHand = 1;
-let nextString = 1;
+let nextHandId = 1;
+let nextStringId = 1;
 
 let particles = [];
 
-let disposed = false;
-let frame = 0;
-
+let animationId = 0;
 let previousFrame = performance.now();
 
-/* =========================================================
-   LOW RESOLUTION TRACKING CANVAS
-   ========================================================= */
-
-const small = document.createElement("canvas");
-
-const sc = small.getContext("2d", {
-  alpha: false
-});
+let disposed = false;
 
 /* =========================================================
-   CANVAS RESIZING
+   CANVAS BUFFERS
+
+   Static strings are drawn into a cached canvas.
+   This reduces repeated glow calculations.
    ========================================================= */
+
+const stringLayer =
+  document.createElement("canvas");
+
+const stringCtx =
+  stringLayer.getContext("2d");
+
+const smallCanvas =
+  document.createElement("canvas");
+
+const smallCtx =
+  smallCanvas.getContext(
+    "2d",
+    {
+      alpha: false
+    }
+  );
+
+let stringsDirty = true;
 
 function resize() {
-  const r = canvas.getBoundingClientRect();
 
-  W = Math.max(1, r.width);
-  H = Math.max(1, r.height);
+  const rect =
+    canvas.getBoundingClientRect();
 
-  const d = Math.min(
-    devicePixelRatio || 1,
+  W = Math.max(
+    1,
+    rect.width
+  );
+
+  H = Math.max(
+    1,
+    rect.height
+  );
+
+  DPR = Math.min(
+    window.devicePixelRatio || 1,
     1.5
   );
 
-  canvas.width = Math.round(W * d);
-  canvas.height = Math.round(H * d);
+  canvas.width =
+    Math.round(W * DPR);
 
-  ctx.setTransform(d, 0, 0, d, 0, 0);
+  canvas.height =
+    Math.round(H * DPR);
+
+  ctx.setTransform(
+    DPR, 0,
+    0, DPR,
+    0, 0
+  );
+
+  stringLayer.width =
+    canvas.width;
+
+  stringLayer.height =
+    canvas.height;
+
+  stringCtx.setTransform(
+    DPR, 0,
+    0, DPR,
+    0, 0
+  );
+
+  stringsDirty = true;
 
   hands = [];
-  draft = null;
-  locked = false;
 
-  prevPointer = null;
+  draft = null;
+
+  gestureLocked = false;
+
+  pointerPrevious = null;
 }
 
-const observer = new ResizeObserver(resize);
+const resizeObserver =
+  new ResizeObserver(resize);
 
-observer.observe(canvas);
+resizeObserver.observe(canvas);
 
 resize();
 
 /* =========================================================
-   UI STATUS
-   ========================================================= */
-
-function updateUI() {
-
-  $("handStat").textContent =
-    hands.length +
-    " hand" +
-    (hands.length === 1 ? "" : "s");
-
-  $("strStat").textContent =
-    strings.length +
-    " string" +
-    (strings.length === 1 ? "" : "s");
-
-  $("undoBtn").disabled = !history.length;
-
-  $("clearBtn").disabled = !strings.length;
-
-  $("intro").hidden =
-    running || strings.length > 0;
-}
-
-/* =========================================================
    COORDINATE TRANSFORMATION
 
-   Mirrors landmarks to match the webcam display.
+   Camera landmarks are mirrored and mapped to
+   the visible video area.
    ========================================================= */
 
 function stagePoint(p) {
 
-  const vw = video.videoWidth || 640;
-  const vh = video.videoHeight || 480;
+  const vw =
+    video.videoWidth || 640;
+
+  const vh =
+    video.videoHeight || 480;
 
   const scale = Math.max(
     W / vw,
@@ -641,139 +846,223 @@ function stagePoint(p) {
   const dh = vh * scale;
 
   return {
-    x: (
-      (W - dw) / 2 +
-      (1 - p.x) * dw
-    ) / W,
 
-    y: (
-      (H - dh) / 2 +
-      p.y * dh
-    ) / H
+    x:
+      (
+        (W - dw) / 2 +
+        (1 - p.x) * dw
+      ) / W,
+
+    y:
+      (
+        (H - dh) / 2 +
+        p.y * dh
+      ) / H
+
   };
 }
 
-const pix = p => ({
-  x: p.x * W,
-  y: p.y * H
-});
+function pixelPoint(p) {
 
-const norm = p => ({
-  x: clamp(p.x, 0, 1),
-  y: clamp(p.y, 0, 1)
-});
+  return {
+    x: p.x * W,
+    y: p.y * H
+  };
+}
+
+function normalizedPoint(p) {
+
+  return {
+    x: clamp(p.x, 0, 1),
+    y: clamp(p.y, 0, 1)
+  };
+}
 
 /* =========================================================
-   MEDIAPIPE WEB WORKER
+   UI
+   ========================================================= */
 
-   Inference runs separately from the main UI thread.
+function updateUI() {
+
+  $("handStatus").textContent =
+    hands.length +
+    (
+      hands.length === 1
+        ? " hand"
+        : " hands"
+    );
+
+  $("stringStatus").textContent =
+    strings.length +
+    (
+      strings.length === 1
+        ? " string"
+        : " strings"
+    );
+
+  $("undoBtn").disabled =
+    history.length === 0;
+
+  $("clearBtn").disabled =
+    strings.length === 0;
+
+  $("intro").hidden =
+    running ||
+    strings.length > 0;
+}
+
+/* =========================================================
+   MEDIAPIPE WORKER
+
+   The worker runs inference outside the UI thread.
    ========================================================= */
 
 function workerMain() {
 
   let task = null;
 
-  self.onmessage = async e => {
+  self.onmessage = async event => {
 
-    const m = e.data;
+    const data = event.data;
 
-    if (m.type === "init") {
+    if (data.type === "init") {
 
       try {
 
         const mp = await import(
-          m.base + "/vision_bundle.mjs"
+          data.base +
+          "/vision_bundle.mjs"
         );
 
-        const fs =
+        const fileset =
           await mp.FilesetResolver.forVisionTasks(
-            m.base + "/wasm"
+            data.base + "/wasm"
           );
 
         let delegate = "GPU";
 
         const options = () => ({
+
           baseOptions: {
-            modelAssetPath: m.model,
+
+            modelAssetPath:
+              data.model,
+
             delegate
+
           },
+
+          canvas:
+            new OffscreenCanvas(1, 1),
 
           runningMode: "VIDEO",
 
           numHands: 2,
-
-          canvas: new OffscreenCanvas(1, 1),
 
           minHandDetectionConfidence: .5,
 
           minHandPresenceConfidence: .5,
 
           minTrackingConfidence: .5
+
         });
 
         try {
 
           task =
-            await mp.HandLandmarker.createFromOptions(
-              fs,
-              options()
-            );
+            await mp.HandLandmarker
+              .createFromOptions(
+                fileset,
+                options()
+              );
 
-        } catch (err) {
+        } catch {
 
           delegate = "CPU";
 
           task =
-            await mp.HandLandmarker.createFromOptions(
-              fs,
-              options()
-            );
+            await mp.HandLandmarker
+              .createFromOptions(
+                fileset,
+                options()
+              );
         }
 
         self.postMessage({
+
           type: "ready",
+
           delegate
+
         });
 
-      } catch (err) {
+      } catch (error) {
 
         self.postMessage({
+
           type: "initError",
-          error: String(err.message || err)
+
+          error:
+            String(
+              error.message || error
+            )
+
         });
       }
 
-    } else if (m.type === "frame") {
+      return;
+    }
+
+    if (data.type === "frame") {
 
       try {
 
-        const t = performance.now();
+        if (!task) {
+          throw Error(
+            "Tracking is not initialized"
+          );
+        }
 
-        const r = task.detectForVideo(
-          m.bitmap,
-          m.stamp
-        );
+        const start =
+          performance.now();
+
+        const result =
+          task.detectForVideo(
+            data.bitmap,
+            data.timestamp
+          );
 
         self.postMessage({
+
           type: "result",
 
-          landmarks: r.landmarks,
+          landmarks:
+            result.landmarks,
 
-          stamp: m.stamp,
+          timestamp:
+            data.timestamp,
 
-          ms: performance.now() - t
+          inferenceMs:
+            performance.now() - start
+
         });
 
-      } catch (err) {
+      } catch (error) {
 
         self.postMessage({
+
           type: "frameError",
-          error: String(err.message || err)
+
+          error:
+            String(
+              error.message || error
+            )
+
         });
 
       } finally {
 
-        m.bitmap.close();
+        data.bitmap.close();
       }
     }
   };
@@ -786,149 +1075,203 @@ function workerMain() {
 function destroyWorker() {
 
   if (worker) {
+
     worker.terminate();
+
     worker = null;
   }
 
   if (workerURL) {
-    URL.revokeObjectURL(workerURL);
+
+    URL.revokeObjectURL(
+      workerURL
+    );
+
     workerURL = null;
   }
 }
 
-async function startWorker() {
+async function createWorkerTracker() {
 
   if (
     !window.Worker ||
     !window.OffscreenCanvas ||
     !window.createImageBitmap
   ) {
-    throw Error("Worker graphics unavailable");
+
+    throw Error(
+      "Worker graphics unavailable"
+    );
   }
 
+  const source =
+    "(" +
+    workerMain.toString() +
+    ")()";
+
   const blob = new Blob(
-    [
-      "(" +
-      workerMain.toString() +
-      ")()"
-    ],
+    [source],
     {
       type: "text/javascript"
     }
   );
 
-  workerURL = URL.createObjectURL(blob);
+  workerURL =
+    URL.createObjectURL(blob);
 
-  worker = new Worker(workerURL);
+  worker =
+    new Worker(workerURL);
 
-  const w = worker;
+  const currentWorker = worker;
 
-  return new Promise((resolve, reject) => {
+  return new Promise(
+    (resolve, reject) => {
 
-    let ready = false;
+      let ready = false;
 
-    const timer = setTimeout(() => {
+      const timer = setTimeout(
+        () => {
 
-      if (!ready) {
-        reject(
-          Error("Worker startup timed out")
-        );
-      }
+          if (!ready) {
 
-    }, 60000);
+            reject(
+              Error(
+                "Worker startup timed out"
+              )
+            );
+          }
 
-    w.onmessage = e => {
+        },
+        60000
+      );
 
-      if (w !== worker) return;
+      currentWorker.onmessage = event => {
 
-      const m = e.data;
+        if (
+          currentWorker !== worker
+        ) {
+          return;
+        }
 
-      if (m.type === "ready") {
+        const data = event.data;
 
-        ready = true;
+        if (data.type === "ready") {
+
+          ready = true;
+
+          clearTimeout(timer);
+
+          backend =
+            "Worker " + data.delegate;
+
+          resolve();
+
+          return;
+        }
+
+        if (data.type === "initError") {
+
+          clearTimeout(timer);
+
+          reject(
+            Error(data.error)
+          );
+
+          return;
+        }
+
+        if (
+          data.type === "result" &&
+          running
+        ) {
+
+          busy = false;
+
+          receiveHands(
+
+            data.landmarks,
+
+            data.timestamp,
+
+            data.inferenceMs
+
+          );
+
+          return;
+        }
+
+        if (
+          data.type === "frameError" &&
+          running
+        ) {
+
+          busy = false;
+
+          switchToLocal(
+            data.error
+          );
+        }
+      };
+
+      currentWorker.onerror = event => {
 
         clearTimeout(timer);
 
-        backend = "Worker " + m.delegate;
+        if (!ready) {
 
-        resolve();
+          reject(
+            Error(
+              event.message ||
+              "Worker failed"
+            )
+          );
 
-      } else if (m.type === "initError") {
+        } else if (running) {
 
-        clearTimeout(timer);
+          switchToLocal(
+            event.message ||
+            "Worker failed"
+          );
+        }
+      };
 
-        reject(Error(m.error));
+      currentWorker.postMessage({
 
-      } else if (
-        m.type === "result" &&
-        running
-      ) {
+        type: "init",
 
-        busy = false;
+        base: MP_BASE,
 
-        receive(
-          m.landmarks,
-          m.stamp,
-          m.ms
-        );
+        model: MODEL_URL
 
-      } else if (
-        m.type === "frameError" &&
-        running
-      ) {
-
-        busy = false;
-
-        fallbackFromWorker(m.error);
-      }
-    };
-
-    w.onerror = e => {
-
-      clearTimeout(timer);
-
-      if (!ready) {
-
-        reject(
-          Error(e.message || "Worker failed")
-        );
-
-      } else if (running) {
-
-        fallbackFromWorker(
-          e.message || "Worker failed"
-        );
-      }
-    };
-
-    w.postMessage({
-      type: "init",
-      base: BASE,
-      model: MODEL
-    });
-  });
+      });
+    }
+  );
 }
 
 /* =========================================================
-   MAIN THREAD COMPATIBILITY FALLBACK
+   LOCAL COMPATIBILITY TRACKER
    ========================================================= */
 
-async function startLocal() {
+async function createLocalTracker() {
 
   const mp = await import(
-    BASE + "/vision_bundle.mjs"
+    MP_BASE +
+    "/vision_bundle.mjs"
   );
 
-  const fs =
+  const fileset =
     await mp.FilesetResolver.forVisionTasks(
-      BASE + "/wasm"
+      MP_BASE + "/wasm"
     );
 
   const options = {
 
     baseOptions: {
-      modelAssetPath: MODEL,
+
+      modelAssetPath: MODEL_URL,
+
       delegate: "GPU"
+
     },
 
     runningMode: "VIDEO",
@@ -940,37 +1283,50 @@ async function startLocal() {
     minHandPresenceConfidence: .5,
 
     minTrackingConfidence: .5
+
   };
 
   try {
 
-    localTask =
-      await mp.HandLandmarker.createFromOptions(
-        fs,
-        options
-      );
+    const task =
+      await mp.HandLandmarker
+        .createFromOptions(
+          fileset,
+          options
+        );
 
-    backend = "Main GPU";
+    return {
+      task,
+      name: "Main GPU"
+    };
 
-  } catch (e) {
+  } catch {
 
-    options.baseOptions.delegate = "CPU";
+    options.baseOptions.delegate =
+      "CPU";
 
-    localTask =
-      await mp.HandLandmarker.createFromOptions(
-        fs,
-        options
-      );
+    const task =
+      await mp.HandLandmarker
+        .createFromOptions(
+          fileset,
+          options
+        );
 
-    backend = "Main CPU";
+    return {
+      task,
+      name: "Main CPU"
+    };
   }
 }
 
-let switching = false;
+async function switchToLocal(reason) {
 
-async function fallbackFromWorker(reason) {
-
-  if (switching || !running) return;
+  if (
+    switching ||
+    !running
+  ) {
+    return;
+  }
 
   switching = true;
 
@@ -980,38 +1336,55 @@ async function fallbackFromWorker(reason) {
 
   hands = [];
   draft = null;
-  locked = false;
 
-  const gen = session;
+  gestureLocked = false;
 
-  msg(
-    "Worker unavailable. Loading compatibility mode…"
+  const currentSession =
+    session;
+
+  message(
+    "Loading compatibility tracking..."
   );
 
   console.warn(reason);
 
   try {
 
-    await startLocal();
+    const result =
+      await createLocalTracker();
 
-    if (gen === session) {
+    if (
+      currentSession !== session ||
+      !running
+    ) {
 
-      msg("Compatibility mode active.");
+      result.task.close();
 
-    } else {
-
-      localTask?.close();
-
-      localTask = null;
+      return;
     }
 
-  } catch (e) {
+    localTask =
+      result.task;
 
-    if (gen === session) {
+    backend =
+      result.name;
+
+    message(
+      "Compatibility tracking active."
+    );
+
+  } catch (error) {
+
+    if (
+      currentSession === session
+    ) {
 
       stopCamera();
 
-      msg("Tracking failed: " + e.message);
+      message(
+        "Tracking error: " +
+        error.message
+      );
     }
 
   } finally {
@@ -1026,90 +1399,127 @@ async function fallbackFromWorker(reason) {
 
 async function startCamera() {
 
-  if (running || starting) return;
+  if (
+    running ||
+    starting
+  ) {
+    return;
+  }
 
   if (
-    !isSecureContext ||
-    !navigator.mediaDevices?.getUserMedia
+    !window.isSecureContext ||
+    !navigator.mediaDevices
+      ?.getUserMedia
   ) {
 
-    msg("Camera requires HTTPS or localhost.");
+    message(
+      "Camera requires HTTPS or localhost."
+    );
 
     return;
   }
 
   starting = true;
 
-  const gen = ++session;
+  const currentSession =
+    ++session;
 
-  $("camBtn").disabled = true;
+  $("cameraBtn").disabled =
+    true;
 
-  msg("Requesting camera permission…");
+  message(
+    "Requesting camera permission..."
+  );
 
   try {
 
-    const s =
-      await navigator.mediaDevices.getUserMedia({
+    const acquiredStream =
+      await navigator.mediaDevices
+        .getUserMedia({
 
-        video: {
+          video: {
 
-          facingMode: "user",
+            facingMode: "user",
 
-          width: {
-            ideal: 640
+            width: {
+              ideal: 640
+            },
+
+            height: {
+              ideal: 480
+            },
+
+            frameRate: {
+
+              ideal: 30,
+
+              max: 30
+
+            }
+
           },
 
-          height: {
-            ideal: 480
-          },
+          audio: false
 
-          frameRate: {
-            ideal: 30,
-            max: 30
-          }
-        },
+        });
 
-        audio: false
-      });
+    if (
+      currentSession !== session
+    ) {
 
-    if (gen !== session) {
-
-      s.getTracks().forEach(
-        t => t.stop()
-      );
+      acquiredStream
+        .getTracks()
+        .forEach(
+          track => track.stop()
+        );
 
       return;
     }
 
-    stream = s;
+    stream =
+      acquiredStream;
 
-    video.srcObject = s;
+    video.srcObject =
+      stream;
 
     await video.play();
 
-    msg("Loading hand tracking…");
+    message(
+      "Loading hand tracking..."
+    );
 
     try {
 
-      await startWorker();
+      await createWorkerTracker();
 
-    } catch (e) {
+    } catch (error) {
 
       destroyWorker();
 
-      console.warn(e);
+      console.warn(error);
 
-      await startLocal();
+      const result =
+        await createLocalTracker();
+
+      if (
+        currentSession !== session
+      ) {
+
+        result.task.close();
+
+        return;
+      }
+
+      localTask =
+        result.task;
+
+      backend =
+        result.name;
     }
 
-    if (gen !== session) {
-
-      destroyWorker();
-
-      localTask?.close();
-
-      localTask = null;
-
+    if (
+      currentSession !== session
+    ) {
       return;
     }
 
@@ -1118,60 +1528,87 @@ async function startCamera() {
 
     busy = false;
 
-    lastVideo = -1;
-    lastStamp = -1;
+    lastVideoTime = -1;
 
-    latency = 0;
-    inferMs = 0;
+    lastTimestamp = -1;
 
-    video.style.display = "block";
+    inferenceMs = 0;
+
+    processingAge = 0;
+
+    video.style.display =
+      "block";
 
     video.style.opacity =
       showVideo ? ".7" : "0";
 
-    $("camStat").textContent =
+    $("cameraStatus").textContent =
       "Camera on";
 
-    $("camBtn").textContent =
+    $("cameraBtn").textContent =
       "Stop Camera";
 
-    scheduleVideoFrame();
+    for (
+      const track of
+      stream.getVideoTracks()
+    ) {
 
-    s.getVideoTracks().forEach(t => {
-
-      t.onended = () => {
+      track.onended = () => {
 
         stopCamera();
 
-        msg("Camera disconnected.");
+        message(
+          "Camera disconnected."
+        );
       };
-    });
+    }
 
-    msg(
-      "Tracking ready. Pinch both hands to create a string."
-    );
+    stringsDirty = true;
+
+    scheduleVideoFrame();
 
     updateUI();
 
-  } catch (e) {
+    message(
+      "Tracking ready. Pinch both hands to create a string."
+    );
 
-    if (gen === session) {
+  } catch (error) {
+
+    if (
+      currentSession === session
+    ) {
 
       stopCamera();
 
-      msg(
-        "Camera / tracking error: " +
-        e.message
-      );
+      if (
+        error.name ===
+        "NotAllowedError"
+      ) {
+
+        message(
+          "Camera permission denied."
+        );
+
+      } else {
+
+        message(
+          "Camera error: " +
+          error.message
+        );
+      }
     }
 
   } finally {
 
-    if (gen === session) {
+    if (
+      currentSession === session
+    ) {
 
       starting = false;
 
-      $("camBtn").disabled = false;
+      $("cameraBtn").disabled =
+        false;
     }
   }
 }
@@ -1214,49 +1651,56 @@ function stopCamera() {
 
   if (stream) {
 
-    stream.getTracks().forEach(t => {
+    for (
+      const track of stream.getTracks()
+    ) {
 
-      t.onended = null;
+      track.onended = null;
 
-      t.stop();
-    });
+      track.stop();
+    }
 
     stream = null;
   }
 
-  video.srcObject = null;
+  video.srcObject =
+    null;
 
-  video.style.display = "none";
+  video.style.display =
+    "none";
 
   hands = [];
 
   draft = null;
 
-  locked = false;
+  gestureLocked = false;
 
   backend = "OFF";
 
-  $("camStat").textContent =
+  $("cameraStatus").textContent =
     "Camera off";
 
-  $("camBtn").textContent =
+  $("cameraBtn").textContent =
     "Start Camera";
 
-  $("camBtn").disabled = false;
+  $("cameraBtn").disabled =
+    false;
 
-  $("latStat").textContent =
+  $("latencyStatus").textContent =
     "Tracking off";
 
   updateUI();
 }
 
-$("camBtn").onclick = () => {
+$("cameraBtn").onclick = () => {
 
   if (running) {
 
     stopCamera();
 
-    msg("Camera stopped.");
+    message(
+      "Camera stopped."
+    );
 
   } else {
 
@@ -1265,31 +1709,35 @@ $("camBtn").onclick = () => {
 };
 
 /* =========================================================
-   TRACKING QUALITY CONTROL
+   TRACKING QUALITY
    ========================================================= */
 
 $("qualityBtn").onclick = () => {
 
   quality =
-    (quality + 1) % widths.length;
+    (quality + 1) %
+    TRACKING_WIDTHS.length;
 
   $("qualityBtn").textContent =
     "Tracking: " +
-    qualityNames[quality];
+    TRACKING_NAMES[quality];
 
-  msg(
-    "Tracking resolution set to " +
-    widths[quality] +
+  message(
+
+    "Tracking resolution: " +
+
+    TRACKING_WIDTHS[quality] +
+
     " px."
+
   );
 };
 
 /* =========================================================
-   FRESH VIDEO FRAME SCHEDULING
+   LOW-LATENCY FRAME SCHEDULING
 
-   Only one inference frame is allowed in flight.
-
-   Old frames are skipped instead of being queued.
+   Only one frame is processed at a time.
+   Old frames are skipped.
    ========================================================= */
 
 function scheduleVideoFrame() {
@@ -1298,23 +1746,29 @@ function scheduleVideoFrame() {
     !running ||
     !video.requestVideoFrameCallback
   ) {
+
     return;
   }
 
   videoCallback =
     video.requestVideoFrameCallback(
+
       (_, metadata) => {
 
         videoCallback = 0;
 
-        if (!running) return;
+        if (!running) {
+          return;
+        }
 
         scheduleVideoFrame();
 
         submitFrame(
           metadata.mediaTime
         );
+
       }
+
     );
 }
 
@@ -1328,64 +1782,114 @@ async function submitFrame(
     switching ||
     video.readyState < 2 ||
     !video.videoWidth ||
-    mediaTime === lastVideo
+    mediaTime === lastVideoTime
   ) {
+
     return;
   }
 
-  const stamp = Math.max(
+  const timestamp = Math.max(
+
     performance.now(),
-    lastStamp + 1
+
+    lastTimestamp + 1
+
   );
 
-  lastStamp = stamp;
+  lastTimestamp =
+    timestamp;
 
-  lastVideo = mediaTime;
+  lastVideoTime =
+    mediaTime;
 
   const width = Math.min(
-    widths[quality],
+
+    TRACKING_WIDTHS[quality],
+
     video.videoWidth
+
   );
 
   const height = Math.max(
+
     1,
+
     Math.round(
+
       width *
       video.videoHeight /
       video.videoWidth
+
     )
+
   );
-
-  if (
-    small.width !== width ||
-    small.height !== height
-  ) {
-
-    small.width = width;
-    small.height = height;
-  }
 
   busy = true;
 
-  const gen = session;
+  const currentSession =
+    session;
 
   try {
 
-    sc.drawImage(
-      video,
-      0,
-      0,
-      width,
-      height
-    );
-
     if (worker) {
 
-      const bitmap =
-        await createImageBitmap(small);
+      let bitmap;
+
+      try {
+
+        // Resize directly when supported.
+        bitmap = await createImageBitmap(
+
+          video,
+
+          {
+
+            resizeWidth: width,
+
+            resizeHeight: height,
+
+            resizeQuality: "low"
+
+          }
+
+        );
+
+      } catch {
+
+        // Compatibility capture path.
+
+        if (
+          smallCanvas.width !== width ||
+          smallCanvas.height !== height
+        ) {
+
+          smallCanvas.width =
+            width;
+
+          smallCanvas.height =
+            height;
+        }
+
+        smallCtx.drawImage(
+
+          video,
+
+          0,
+          0,
+
+          width,
+          height
+
+        );
+
+        bitmap =
+          await createImageBitmap(
+            smallCanvas
+          );
+      }
 
       if (
-        gen !== session ||
+        currentSession !== session ||
         !running ||
         !worker
       ) {
@@ -1398,36 +1902,79 @@ async function submitFrame(
       try {
 
         worker.postMessage(
+
           {
+
             type: "frame",
+
             bitmap,
-            stamp
+
+            timestamp
+
           },
+
           [bitmap]
+
         );
 
-      } catch (e) {
+      } catch (error) {
 
         bitmap.close();
 
-        throw e;
+        throw error;
       }
 
-    } else if (localTask) {
+      return;
+    }
 
-      const t = performance.now();
+    if (localTask) {
 
-      const r = localTask.detectForVideo(
-        small,
-        stamp
+      if (
+        smallCanvas.width !== width ||
+        smallCanvas.height !== height
+      ) {
+
+        smallCanvas.width =
+          width;
+
+        smallCanvas.height =
+          height;
+      }
+
+      smallCtx.drawImage(
+
+        video,
+
+        0,
+        0,
+
+        width,
+        height
+
       );
+
+      const start =
+        performance.now();
+
+      const result =
+        localTask.detectForVideo(
+
+          smallCanvas,
+
+          timestamp
+
+        );
 
       busy = false;
 
-      receive(
-        r.landmarks,
-        stamp,
-        performance.now() - t
+      receiveHands(
+
+        result.landmarks,
+
+        timestamp,
+
+        performance.now() - start
+
       );
 
     } else {
@@ -1435,25 +1982,32 @@ async function submitFrame(
       busy = false;
     }
 
-  } catch (e) {
+  } catch (error) {
 
     busy = false;
 
-    if (gen !== session) return;
+    if (
+      currentSession !== session
+    ) {
+
+      return;
+    }
+
+    console.error(error);
 
     if (worker) {
 
-      fallbackFromWorker(
-        e.message
+      switchToLocal(
+        error.message
       );
 
     } else {
 
       stopCamera();
 
-      msg(
+      message(
         "Tracking error: " +
-        e.message
+        error.message
       );
     }
   }
@@ -1462,49 +2016,66 @@ async function submitFrame(
 /* =========================================================
    ADAPTIVE HAND FILTER
 
-   Fast movements receive less smoothing.
+   Fast motion gets less smoothing.
+   Slow motion gets more smoothing.
 
-   Slow movements receive more smoothing.
-
-   Velocity is used for bounded visual prediction.
+   Filtering operates in camera coordinates.
    ========================================================= */
 
-function receive(
+function receiveHands(
+
   landmarks,
-  stamp,
-  ms
+
+  timestamp,
+
+  elapsedMs
+
 ) {
 
-  const now = performance.now();
+  const now =
+    performance.now();
 
-  inferMs = inferMs
-    ? inferMs * .8 + ms * .2
-    : ms;
+  inferenceMs = inferenceMs
 
-  latency = latency
-    ? latency * .8 +
-      (now - stamp) * .2
-    : now - stamp;
+    ? inferenceMs * .8 +
+      elapsedMs * .2
 
-  if (now - lastStat > 450) {
+    : elapsedMs;
 
-    $("latStat").textContent =
-      Math.round(inferMs) +
+  processingAge = processingAge
+
+    ? processingAge * .8 +
+      (now - timestamp) * .2
+
+    : now - timestamp;
+
+  if (
+    now - lastStatUpdate > 500
+  ) {
+
+    $("latencyStatus").textContent =
+
+      Math.round(inferenceMs) +
+
       " ms infer · " +
-      Math.round(latency) +
+
+      Math.round(processingAge) +
+
       " ms age · " +
+
       backend;
 
-    lastStat = now;
+    lastStatUpdate =
+      now;
   }
 
-  const old = [...hands];
+  const oldHands =
+    hands.slice();
 
-  const used = new Set();
+  const usedIds =
+    new Set();
 
-  const next = [];
-
-  /* Match hands using wrist position. */
+  const updated = [];
 
   for (
     const raw of
@@ -1513,216 +2084,347 @@ function receive(
 
     let match = null;
 
-    let best = .25;
+    let bestDistance = .25;
 
-    for (const h of old) {
+    for (
+      const old of oldHands
+    ) {
 
-      if (used.has(h.id)) continue;
+      if (
+        usedIds.has(old.id)
+      ) {
+        continue;
+      }
 
-      const d = dist(
-        h.raw[0],
-        raw[0]
-      );
+      const d =
+        distance(
+          old.raw[0],
+          raw[0]
+        );
 
-      if (d < best) {
+      if (
+        d < bestDistance
+      ) {
 
-        best = d;
+        bestDistance = d;
 
-        match = h;
+        match = old;
       }
     }
 
     if (match) {
-      used.add(match.id);
+
+      usedIds.add(
+        match.id
+      );
     }
 
     const dt = match
-      ? (stamp - match.stamp) / 1000
+
+      ? (
+          timestamp -
+          match.timestamp
+        ) / 1000
+
       : 0;
 
     const valid =
+
       match &&
+
       dt > 0 &&
+
       dt < .18;
 
     const points = [];
 
-    const vel = [];
+    const velocities = [];
 
-    /* Adaptive smoothing for all 21 points. */
+    for (
+      let i = 0;
+      i < 21;
+      i++
+    ) {
 
-    for (let i = 0; i < 21; i++) {
-
-      const p = raw[i];
+      const p =
+        raw[i];
 
       if (!valid) {
 
         points.push({
+
           x: p.x,
+
           y: p.y
+
         });
 
-        vel.push({
+        velocities.push({
+
           x: 0,
+
           y: 0
+
         });
 
         continue;
       }
 
-      const prev = match.points[i];
+      const previous =
+        match.points[i];
 
-      const rv = {
+      const rawVelocity = {
 
         x:
-          (p.x - match.raw[i].x) / dt,
+          (
+            p.x -
+            match.raw[i].x
+          ) / dt,
 
         y:
-          (p.y - match.raw[i].y) / dt
+          (
+            p.y -
+            match.raw[i].y
+          ) / dt
+
       };
 
-      const v = {
+      const velocity = {
 
         x:
-          match.vel[i].x * .35 +
-          rv.x * .65,
+          match.velocities[i].x * .30 +
+          rawVelocity.x * .70,
 
         y:
-          match.vel[i].y * .35 +
-          rv.y * .65
+          match.velocities[i].y * .30 +
+          rawVelocity.y * .70
+
       };
 
       const speed = Math.hypot(
-        v.x,
-        v.y
+
+        velocity.x,
+
+        velocity.y
+
       );
 
-      const tau = clamp(
-        .025 / (1 + speed * 3),
-        .004,
-        .025
+      // Smaller time constants follow fast movement.
+
+      const smoothingTime = clamp(
+
+        .022 /
+        (1 + speed * 4),
+
+        .003,
+
+        .022
+
       );
 
-      const a =
-        1 - Math.exp(-dt / tau);
+      const alpha =
+
+        1 -
+
+        Math.exp(
+
+          -dt /
+          smoothingTime
+
+        );
 
       points.push({
 
         x:
-          prev.x +
-          a * (p.x - prev.x),
+          previous.x +
+          alpha *
+          (p.x - previous.x),
 
         y:
-          prev.y +
-          a * (p.y - prev.y)
+          previous.y +
+          alpha *
+          (p.y - previous.y)
+
       });
 
-      vel.push(v);
+      velocities.push(
+        velocity
+      );
     }
 
-    /* Pinch detection in camera coordinates. */
+    const cameraPixels = p => ({
 
-    const px = p => ({
-      x: p.x * (video.videoWidth || 640),
-      y: p.y * (video.videoHeight || 480)
+      x:
+        p.x *
+        (video.videoWidth || 640),
+
+      y:
+        p.y *
+        (video.videoHeight || 480)
+
     });
 
-    const palm = Math.max(
+    const palmWidth = Math.max(
+
       12,
-      dist(
-        px(points[5]),
-        px(points[17])
+
+      distance(
+
+        cameraPixels(points[5]),
+
+        cameraPixels(points[17])
+
       )
+
     );
 
-    const ratio =
-      dist(
-        px(points[4]),
-        px(points[8])
-      ) / palm;
+    const pinchRatio =
+
+      distance(
+
+        cameraPixels(points[4]),
+
+        cameraPixels(points[8])
+
+      ) /
+
+      palmWidth;
+
+    // Hysteresis reduces pinch flicker.
 
     const pinching =
-      valid && match.pinching
-        ? ratio < .52
-        : ratio < .30;
 
-    const previous = valid
-      ? stagePoint(match.points[8])
+      valid &&
+      match.pinching
+
+        ? pinchRatio < .52
+
+        : pinchRatio < .30;
+
+    const previousTip = valid
+
+      ? stagePoint(
+          match.points[8]
+        )
+
       : null;
 
-    const tip = stagePoint(
-      points[8]
-    );
+    const currentTip =
+      stagePoint(
+        points[8]
+      );
 
-    const speed = previous
-      ? dist(previous, tip) / dt
+    const speed = previousTip
+
+      ? distance(
+
+          previousTip,
+
+          currentTip
+
+        ) / dt
+
       : 0;
 
-    next.push({
+    updated.push({
 
-      id: match
-        ? match.id
-        : nextHand++,
+      id:
+        match
+          ? match.id
+          : nextHandId++,
 
       raw,
 
       points,
 
-      vel,
+      velocities,
 
-      stamp,
+      timestamp,
 
       pinching,
 
-      previous,
+      previousTip,
 
       speed
+
     });
   }
 
-  hands = next;
+  hands =
+    updated;
 
-  /* =======================================================
-     TWO-HAND PINCH GESTURE
-     ======================================================= */
+  processPinches(
+    timestamp
+  );
 
-  const wasLocked = locked;
+  updateUI();
+}
 
-  const both =
+/* =========================================================
+   TWO-HAND PINCH GESTURES
+   ========================================================= */
+
+function processPinches(
+  timestamp
+) {
+
+  const wasLocked =
+    gestureLocked;
+
+  const bothPinching =
+
     hands.length === 2 &&
-    hands.every(h => h.pinching);
 
-  if (both) {
-
-    const ends = hands.map(h =>
-      norm(
-        stagePoint(
-          mid(
-            h.points[4],
-            h.points[8]
-          )
-        )
-      )
+    hands.every(
+      h => h.pinching
     );
 
-    if (!locked) {
+  if (bothPinching) {
+
+    const ends =
+      hands.map(h =>
+
+        normalizedPoint(
+
+          stagePoint(
+
+            midpoint(
+
+              h.points[4],
+
+              h.points[8]
+
+            )
+
+          )
+
+        )
+
+      );
+
+    if (!gestureLocked) {
 
       draft = {
+
         a: ends[0],
+
         b: ends[1]
+
       };
 
-      locked = true;
+      gestureLocked = true;
 
-      msg(
-        "Stretch and release to place."
+      message(
+        "Stretch the rainbow string."
       );
 
     } else if (draft) {
 
-      draft.a = ends[0];
+      draft.a =
+        ends[0];
 
-      draft.b = ends[1];
+      draft.b =
+        ends[1];
     }
 
   } else if (draft) {
@@ -1730,13 +2432,16 @@ function receive(
     if (hands.length === 2) {
 
       addString(
+
         draft.a,
+
         draft.b
+
       );
 
     } else {
 
-      msg(
+      message(
         "Gesture cancelled. Keep both hands visible."
       );
     }
@@ -1745,120 +2450,196 @@ function receive(
   }
 
   if (
-    !hands.length ||
-    hands.every(h => !h.pinching)
+
+    hands.length === 0 ||
+
+    hands.every(
+      h => !h.pinching
+    )
+
   ) {
 
-    locked = false;
+    gestureLocked = false;
   }
 
-  /* Suppress accidental plucks during creation. */
+  // Prevent accidental plucks while creating.
 
   if (
-    !locked &&
+
+    !gestureLocked &&
+
     !wasLocked &&
+
     !draft
+
   ) {
 
-    for (const h of hands) {
+    for (const hand of hands) {
 
       if (
-        h.previous &&
-        !h.pinching &&
-        h.speed > .035
+
+        hand.previousTip &&
+
+        !hand.pinching &&
+
+        hand.speed > .035
+
       ) {
 
-        pluck(
+        detectPluck(
 
-          h.previous,
+          hand.previousTip,
 
-          stagePoint(h.points[8]),
+          stagePoint(
+            hand.points[8]
+          ),
 
-          h.speed,
+          hand.speed,
 
-          "h" + h.id,
+          "hand-" + hand.id,
 
-          stamp
+          timestamp
+
         );
       }
     }
   }
-
-  updateUI();
 }
+
+/* =========================================================
+   RAINBOW COLOR PALETTES
+   ========================================================= */
+
+const palettes = [
+
+  [
+    "#00f5ff",
+    "#4c83ff",
+    "#b85cff",
+    "#ff5ac8",
+    "#ffb347"
+  ],
+
+  [
+    "#ff3c83",
+    "#ff784f",
+    "#ffe45c",
+    "#40ffb3",
+    "#38dfff"
+  ],
+
+  [
+    "#7b61ff",
+    "#d455ff",
+    "#ff65b7",
+    "#ffae66",
+    "#fff27a"
+  ],
+
+  [
+    "#32ffd0",
+    "#55ff76",
+    "#d4ff50",
+    "#4ccaff",
+    "#8d6bff"
+  ],
+
+  [
+    "#ff5ce1",
+    "#ff72a4",
+    "#b45cff",
+    "#6b8fff",
+    "#41efff"
+  ]
+
+];
 
 /* =========================================================
    MUSICAL NOTES
 
-   24 notes from:
-   C, D, Eb, G, Ab
+   24 notes from C, D, Eb, G, Ab.
    ========================================================= */
 
-const pcs = [
+const pitchClasses = [
+
   ["C", 0],
+
   ["D", 2],
+
   ["Eb", 3],
+
   ["G", 7],
+
   ["Ab", 8]
+
 ];
 
 const notes = [];
 
 for (
-  let oct = 3;
-  oct <= 7;
-  oct++
+  let octave = 3;
+  octave <= 7;
+  octave++
 ) {
 
-  for (const [name, n] of pcs) {
+  for (
+    const [name, semitone]
+    of pitchClasses
+  ) {
 
-    if (notes.length === 24) break;
+    if (
+      notes.length >= 24
+    ) {
+      break;
+    }
 
     const midi =
-      (oct + 1) * 12 + n;
+
+      (octave + 1) * 12 +
+
+      semitone;
 
     notes.push({
 
-      name: name + oct,
+      name:
+        name + octave,
 
       midi,
 
-      f:
+      frequency:
         440 *
-        2 ** ((midi - 69) / 12)
+        2 ** (
+          (midi - 69) / 12
+        )
+
     });
   }
 }
 
-const colors = [
+function getPitch(a, b) {
 
-  "#69eaff",
-
-  "#b69aff",
-
-  "#76aaff",
-
-  "#71ffd1",
-
-  "#df9dff"
-];
-
-/* =========================================================
-   STRING PITCH
-   ========================================================= */
-
-function pitch(a, b) {
+  const length =
+    distance(a, b);
 
   const t = clamp(
-    (dist(a, b) - .06) / .99,
+
+    (length - .06) / .99,
+
     0,
+
     1
+
   );
 
   return notes[
+
     Math.round(
-      (1 - t) * 23
+
+      (1 - t) *
+      (notes.length - 1)
+
     )
+
   ];
 }
 
@@ -1866,28 +2647,35 @@ function pitch(a, b) {
    STRING MANAGEMENT
    ========================================================= */
 
-function save() {
+function saveHistory() {
 
   history.push(
     strings.slice()
   );
 
-  if (history.length > 40) {
+  if (
+    history.length > 40
+  ) {
+
     history.shift();
   }
 }
 
 function addString(a, b) {
 
-  if (dist(a, b) < .025) {
+  if (
+    distance(a, b) < .025
+  ) {
+
     return;
   }
 
-  save();
+  saveHistory();
 
-  const s = {
+  const string = {
 
-    id: nextString++,
+    id:
+      nextStringId++,
 
     a: {
       ...a
@@ -1897,201 +2685,374 @@ function addString(a, b) {
       ...b
     },
 
-    note: pitch(a, b),
+    note:
+      getPitch(a, b),
 
-    color:
-      colors[strings.length % 5],
+    palette:
+      palettes[
+        strings.length %
+        palettes.length
+      ],
 
-    last: 0,
+    lastPluck: 0,
 
-    amp: 0,
+    amplitude: 0,
 
-    hits: new Map()
+    hits:
+      new Map()
+
   };
 
-  strings.push(s);
-
-  msg(
-    "String placed · " +
-    s.note.name
+  strings.push(
+    string
   );
 
-  updateUI();
-}
+  stringsDirty = true;
 
-/* =========================================================
-   UNDO
-   ========================================================= */
+  updateUI();
+
+  message(
+
+    "Rainbow string placed · " +
+
+    string.note.name
+
+  );
+}
 
 $("undoBtn").onclick = () => {
 
-  if (history.length) {
-
-    strings = history.pop();
-
-    draft = null;
-
-    pointerDraft = null;
-
-    updateUI();
-
-    msg("Undone.");
+  if (
+    !history.length
+  ) {
+    return;
   }
-};
 
-/* =========================================================
-   CLEAR
-   ========================================================= */
+  strings =
+    history.pop();
+
+  draft = null;
+
+  pointerDraft = null;
+
+  stringsDirty = true;
+
+  updateUI();
+
+  message(
+    "Last change undone."
+  );
+};
 
 $("clearBtn").onclick = () => {
 
-  if (strings.length) {
-
-    save();
-
-    strings = [];
-
-    draft = null;
-
-    pointerDraft = null;
-
-    particles = [];
-
-    updateUI();
-
-    msg("Strings cleared.");
+  if (
+    !strings.length
+  ) {
+    return;
   }
+
+  saveHistory();
+
+  strings = [];
+
+  draft = null;
+
+  pointerDraft = null;
+
+  particles = [];
+
+  stringsDirty = true;
+
+  updateUI();
+
+  message(
+    "All strings cleared."
+  );
 };
 
 /* =========================================================
-   LINE SEGMENT INTERSECTION
-
-   Detects fast fingertip crossings.
+   COLLISION DETECTION
    ========================================================= */
 
-function intersection(a, b, c, d) {
+function intersection(
 
-  const rx = b.x - a.x;
-  const ry = b.y - a.y;
+  a,
 
-  const sx = d.x - c.x;
-  const sy = d.y - c.y;
+  b,
 
-  const den =
-    rx * sy - ry * sx;
+  c,
 
-  if (Math.abs(den) < 1e-9) {
+  d
+
+) {
+
+  const rx =
+    b.x - a.x;
+
+  const ry =
+    b.y - a.y;
+
+  const sx =
+    d.x - c.x;
+
+  const sy =
+    d.y - c.y;
+
+  const denominator =
+
+    rx * sy -
+
+    ry * sx;
+
+  if (
+    Math.abs(denominator) < 1e-9
+  ) {
+
     return null;
   }
 
-  const qx = c.x - a.x;
-  const qy = c.y - a.y;
+  const qx =
+    c.x - a.x;
+
+  const qy =
+    c.y - a.y;
 
   const t =
-    (qx * sy - qy * sx) / den;
+
+    (
+      qx * sy -
+      qy * sx
+    ) / denominator;
 
   const u =
-    (qx * ry - qy * rx) / den;
 
-  return (
+    (
+      qx * ry -
+      qy * rx
+    ) / denominator;
+
+  if (
+
     t > 0 &&
+
     t <= 1 &&
+
     u >= 0 &&
+
     u <= 1
-  )
-    ? {
-        x: a.x + t * rx,
-        y: a.y + t * ry
-      }
-    : null;
+
+  ) {
+
+    return {
+
+      x:
+        a.x + t * rx,
+
+      y:
+        a.y + t * ry,
+
+      along: u
+
+    };
+  }
+
+  return null;
 }
 
 /* =========================================================
-   PLUCK DETECTION
+   COLORFUL PARTICLES
    ========================================================= */
 
-function pluck(
-  a,
-  b,
-  speed,
-  id,
-  t
+function emitParticles(
+
+  point,
+
+  palette,
+
+  speed
+
 ) {
 
-  for (const s of strings) {
+  const p =
+    pixelPoint(point);
+
+  const count = Math.round(
+
+    clamp(
+
+      10 + speed * 8,
+
+      10,
+
+      24
+
+    )
+
+  );
+
+  for (
+    let i = 0;
+    i < count;
+    i++
+  ) {
+
+    const angle =
+
+      Math.random() *
+      Math.PI * 2;
+
+    const velocity =
+
+      35 +
+      Math.random() * 145;
+
+    particles.push({
+
+      x: p.x,
+
+      y: p.y,
+
+      vx:
+        Math.cos(angle) *
+        velocity,
+
+      vy:
+        Math.sin(angle) *
+        velocity,
+
+      life:
+        .35 +
+        Math.random() * .4,
+
+      size:
+        1.2 +
+        Math.random() * 2.4,
+
+      color:
+        palette[
+          Math.floor(
+            Math.random() *
+            palette.length
+          )
+        ]
+
+    });
+  }
+
+  if (
+    particles.length > 250
+  ) {
+
+    particles.splice(
+
+      0,
+
+      particles.length - 250
+
+    );
+  }
+}
+
+/* =========================================================
+   PLUCK STRINGS
+   ========================================================= */
+
+function detectPluck(
+
+  previous,
+
+  current,
+
+  speed,
+
+  fingerId,
+
+  timestamp
+
+) {
+
+  for (
+    const string of strings
+  ) {
 
     const hit = intersection(
-      a,
-      b,
-      s.a,
-      s.b
+
+      previous,
+
+      current,
+
+      string.a,
+
+      string.b
+
     );
 
-    if (
-      !hit ||
-      t - (s.hits.get(id) ?? -Infinity) < 160
-    ) {
+    if (!hit) {
       continue;
     }
 
-    s.hits.set(id, t);
+    const lastHit =
 
-    s.last = performance.now();
+      string.hits.get(
+        fingerId
+      ) ?? -Infinity;
 
-    s.amp = clamp(
-      speed * 10,
+    if (
+
+      timestamp - lastHit < 150
+
+    ) {
+
+      continue;
+    }
+
+    string.hits.set(
+
+      fingerId,
+
+      timestamp
+
+    );
+
+    string.lastPluck =
+      performance.now();
+
+    string.amplitude = clamp(
+
+      speed * 11,
+
       3,
-      20
+
+      24
+
     );
 
     playNote(
-      s.note,
+
+      string.note,
+
       speed
+
     );
 
-    msg(
+    emitParticles(
+
+      hit,
+
+      string.palette,
+
+      speed
+
+    );
+
+    message(
+
       "♪ " +
-      s.note.name
+
+      string.note.name
+
     );
-
-    /* Particle burst */
-
-    const p = pix(hit);
-
-    for (let i = 0; i < 10; i++) {
-
-      const ang =
-        Math.random() *
-        Math.PI * 2;
-
-      const v =
-        30 + Math.random() * 90;
-
-      particles.push({
-
-        x: p.x,
-
-        y: p.y,
-
-        vx:
-          Math.cos(ang) * v,
-
-        vy:
-          Math.sin(ang) * v,
-
-        life: .5,
-
-        color: s.color
-      });
-    }
-
-    if (particles.length > 200) {
-
-      particles.splice(
-        0,
-        particles.length - 200
-      );
-    }
   }
 }
 
@@ -2099,229 +3060,232 @@ function pluck(
    WEB AUDIO
 
    Procedural Karplus–Strong synthesis.
-
-   No external audio samples.
    ========================================================= */
 
 let audio = null;
 
-let master = null;
+let masterGain = null;
 
-let wet = null;
+let reverbGain = null;
 
-let verb = true;
+let soundEnabled = false;
 
 let muted = false;
 
-let sound = false;
+let reverbEnabled = true;
 
-const cache = new Map();
+const audioBuffers =
+  new Map();
 
-const voices = new Set();
+const voices =
+  new Set();
+
+let warming = false;
 
 /* =========================================================
-   MASTER VOLUME
+   VOLUME
    ========================================================= */
 
-function volume() {
+function updateVolume() {
 
-  if (master) {
-
-    master.gain.setTargetAtTime(
-
-      muted
-        ? 0
-        : Number($("volume").value) /
-          100 * .65,
-
-      audio.currentTime,
-
-      .015
-    );
+  if (!audio || !masterGain) {
+    return;
   }
+
+  const volume =
+
+    Number(
+      $("volume").value
+    ) / 100;
+
+  masterGain.gain.setTargetAtTime(
+
+    muted
+      ? 0
+      : volume * .65,
+
+    audio.currentTime,
+
+    .015
+
+  );
 }
 
 /* =========================================================
    AUDIO INITIALIZATION
    ========================================================= */
 
-async function enableAudio() {
+async function initializeAudio() {
 
   if (!audio) {
 
-    const AC =
+    const AudioClass =
+
       window.AudioContext ||
+
       window.webkitAudioContext;
 
-    audio = new AC({
+    if (!AudioClass) {
+
+      throw Error(
+        "Web Audio is unavailable."
+      );
+    }
+
+    audio = new AudioClass({
+
       latencyHint: "interactive"
+
     });
 
-    master = audio.createGain();
+    masterGain =
+      audio.createGain();
 
-    const comp =
+    const compressor =
       audio.createDynamicsCompressor();
 
-    comp.threshold.value = -16;
+    compressor.threshold.value =
+      -16;
 
-    comp.ratio.value = 5;
+    compressor.ratio.value =
+      5;
 
-    master.connect(comp);
+    compressor.attack.value =
+      .004;
 
-    comp.connect(audio.destination);
+    compressor.release.value =
+      .18;
 
-    wet = audio.createGain();
+    masterGain.connect(
+      compressor
+    );
 
-    wet.gain.value =
-      verb ? .18 : 0;
+    compressor.connect(
+      audio.destination
+    );
 
-    const conv =
+    reverbGain =
+      audio.createGain();
+
+    reverbGain.gain.value =
+
+      reverbEnabled
+        ? .18
+        : 0;
+
+    const convolver =
       audio.createConvolver();
 
-    const len = Math.floor(
-      audio.sampleRate * 1.4
+    const length = Math.floor(
+
+      audio.sampleRate *
+      1.2
+
     );
 
-    const imp = audio.createBuffer(
-      2,
-      len,
-      audio.sampleRate
-    );
+    const impulse =
+      audio.createBuffer(
 
-    /* Generate synthetic reverb impulse. */
+        2,
 
-    for (let ch = 0; ch < 2; ch++) {
+        length,
 
-      const d =
-        imp.getChannelData(ch);
+        audio.sampleRate
 
-      for (let i = 0; i < len; i++) {
+      );
 
-        d[i] =
-          (Math.random() * 2 - 1) *
-          (1 - i / len) ** 3;
+    for (
+      let channel = 0;
+      channel < 2;
+      channel++
+    ) {
+
+      const data =
+        impulse.getChannelData(
+          channel
+        );
+
+      for (
+        let i = 0;
+        i < length;
+        i++
+      ) {
+
+        const t =
+          i / length;
+
+        data[i] =
+
+          (
+            Math.random() * 2 - 1
+          ) *
+
+          (1 - t) ** 3;
       }
     }
 
-    conv.buffer = imp;
+    convolver.buffer =
+      impulse;
 
-    wet.connect(conv);
+    reverbGain.connect(
+      convolver
+    );
 
-    conv.connect(master);
+    convolver.connect(
+      masterGain
+    );
 
-    volume();
+    updateVolume();
   }
 
   await audio.resume();
 
-  sound = true;
+  soundEnabled =
 
-  warmBuffers();
+    audio.state ===
+    "running";
+
+  warmAudioBuffers();
 }
 
 /* =========================================================
-   BACKGROUND AUDIO PREPARATION
-
-   Generate notes during idle periods to reduce
-   first-pluck pauses.
+   KARPLUS–STRONG SYNTHESIS
    ========================================================= */
 
-let warming = false;
-
-function warmBuffers() {
+function createStringBuffer(
+  note
+) {
 
   if (
-    warming ||
-    disposed
+    audioBuffers.has(note.midi)
   ) {
-    return;
-  }
 
-  warming = true;
-
-  let i = 0;
-
-  const step = () => {
-
-    if (
-      disposed ||
-      !audio ||
-      audio.state === "closed" ||
-      i >= notes.length
-    ) {
-
-      warming = false;
-
-      return;
-    }
-
-    bufferFor(
-      notes[i++]
-    );
-
-    if (window.requestIdleCallback) {
-
-      requestIdleCallback(
-        step,
-        {
-          timeout: 1200
-        }
-      );
-
-    } else {
-
-      setTimeout(
-        step,
-        60
-      );
-    }
-  };
-
-  if (window.requestIdleCallback) {
-
-    requestIdleCallback(
-      step,
-      {
-        timeout: 1200
-      }
-    );
-
-  } else {
-
-    setTimeout(
-      step,
-      60
-    );
-  }
-}
-
-/* =========================================================
-   KARPLUS–STRONG BUFFER GENERATOR
-   ========================================================= */
-
-function bufferFor(n) {
-
-  if (cache.has(n.midi)) {
-
-    return cache.get(
-      n.midi
+    return audioBuffers.get(
+      note.midi
     );
   }
 
-  const sr = audio.sampleRate;
+  const sampleRate =
+    audio.sampleRate;
 
   const delay = Math.max(
+
     2,
-    sr / n.f - .5
+
+    sampleRate /
+    note.frequency -
+    .5
+
   );
 
-  const ring = new Float32Array(
-    Math.ceil(delay) + 2
-  );
+  const ring =
+    new Float32Array(
+
+      Math.ceil(delay) + 2
+
+    );
 
   let mean = 0;
-
-  /* Noise excitation */
 
   for (
     let i = 0;
@@ -2330,12 +3294,14 @@ function bufferFor(n) {
   ) {
 
     ring[i] =
+
       Math.random() * 2 - 1;
 
     mean += ring[i];
   }
 
-  mean /= ring.length;
+  mean /=
+    ring.length;
 
   for (
     let i = 0;
@@ -2346,81 +3312,226 @@ function bufferFor(n) {
     ring[i] -= mean;
   }
 
-  const b = audio.createBuffer(
+  const buffer =
+    audio.createBuffer(
 
-    1,
+      1,
 
-    Math.floor(sr * 2.8),
+      Math.floor(
+        sampleRate * 2.8
+      ),
 
-    sr
+      sampleRate
+
+    );
+
+  const output =
+    buffer.getChannelData(0);
+
+  const feedback = Math.exp(
+
+    -3 /
+
+    (
+      note.frequency *
+      1.7
+    )
+
   );
 
-  const out =
-    b.getChannelData(0);
+  let write = 0;
 
-  const fb = Math.exp(
-    -3 / (n.f * 1.7)
-  );
-
-  let w = 0;
-
-  let prev = 0;
-
-  /* Delay-line feedback */
+  let previous = 0;
 
   for (
     let i = 0;
-    i < out.length;
+    i < output.length;
     i++
   ) {
 
-    let r = w - delay;
+    let read =
+      write - delay;
 
-    if (r < 0) {
-      r += ring.length;
+    if (
+      read < 0
+    ) {
+
+      read +=
+        ring.length;
     }
 
-    const j =
-      Math.floor(r);
+    const index =
+      Math.floor(read);
 
-    const f =
-      r - j;
+    const fraction =
+      read - index;
 
-    const x =
-      ring[j] * (1 - f) +
+    const sample =
+
+      ring[index] *
+      (1 - fraction) +
+
       ring[
-        (j + 1) % ring.length
-      ] * f;
+        (index + 1) %
+        ring.length
+      ] *
+      fraction;
 
-    ring[w] =
-      .5 * (x + prev) * fb;
+    ring[write] =
 
-    prev = x;
+      .5 *
 
-    out[i] = x * .8;
+      (
+        sample + previous
+      ) *
 
-    if (++w === ring.length) {
+      feedback;
 
-      w = 0;
+    previous =
+      sample;
+
+    output[i] =
+      sample * .8;
+
+    write++;
+
+    if (
+      write === ring.length
+    ) {
+
+      write = 0;
     }
   }
 
-  /* Smooth ending */
+  // Fade the end of the synthesized sound.
 
-  for (let i = 0; i < 512; i++) {
+  const fade = 512;
 
-    out[
-      out.length - 512 + i
+  for (
+    let i = 0;
+    i < fade;
+    i++
+  ) {
+
+    output[
+
+      output.length -
+      fade +
+      i
+
     ] *=
-      1 - i / 512;
+
+      1 - i / fade;
   }
 
-  cache.set(
-    n.midi,
-    b
+  audioBuffers.set(
+
+    note.midi,
+
+    buffer
+
   );
 
-  return b;
+  return buffer;
+}
+
+/* =========================================================
+   BACKGROUND AUDIO PREPARATION
+
+   Prepare one note at a time during idle periods.
+   ========================================================= */
+
+function warmAudioBuffers() {
+
+  if (
+    warming ||
+    disposed
+  ) {
+
+    return;
+  }
+
+  warming = true;
+
+  let index = 0;
+
+  const step = () => {
+
+    if (
+
+      disposed ||
+
+      !audio ||
+
+      audio.state === "closed" ||
+
+      index >= notes.length
+
+    ) {
+
+      warming = false;
+
+      return;
+    }
+
+    createStringBuffer(
+
+      notes[index]
+
+    );
+
+    index++;
+
+    if (
+      window.requestIdleCallback
+    ) {
+
+      requestIdleCallback(
+
+        step,
+
+        {
+          timeout: 1500
+        }
+
+      );
+
+    } else {
+
+      setTimeout(
+
+        step,
+
+        80
+
+      );
+    }
+  };
+
+  if (
+    window.requestIdleCallback
+  ) {
+
+    requestIdleCallback(
+
+      step,
+
+      {
+        timeout: 1500
+      }
+
+    );
+
+  } else {
+
+    setTimeout(
+
+      step,
+
+      80
+
+    );
+  }
 }
 
 /* =========================================================
@@ -2428,39 +3539,55 @@ function bufferFor(n) {
    ========================================================= */
 
 function playNote(
-  n,
+
+  note,
+
   speed
+
 ) {
 
   if (
-    !sound ||
+
+    !soundEnabled ||
+
     muted ||
-    audio?.state !== "running"
+
+    !audio ||
+
+    audio.state !== "running"
+
   ) {
+
     return;
   }
 
-  /* Limit polyphony */
+  if (
+    voices.size >= 12
+  ) {
 
-  if (voices.size >= 12) {
-
-    const v =
+    const oldest =
       voices.values().next().value;
 
     try {
-      v.src.stop();
+
+      oldest.source.stop();
+
     } catch {}
 
-    v.clean();
+    oldest.cleanup();
   }
 
   const strength = clamp(
+
     speed / 1.5,
+
     .12,
+
     1
+
   );
 
-  const src =
+  const source =
     audio.createBufferSource();
 
   const filter =
@@ -2469,241 +3596,333 @@ function playNote(
   const gain =
     audio.createGain();
 
-  src.buffer = bufferFor(n);
+  source.buffer =
+    createStringBuffer(note);
 
-  /* Speed controls brightness */
-
-  filter.type = "lowpass";
+  filter.type =
+    "lowpass";
 
   filter.frequency.value = Math.min(
 
     audio.sampleRate * .45,
 
     800 + strength * 10500
+
   );
 
-  filter.Q.value = .35;
+  filter.Q.value =
+    .35;
 
-  const t = audio.currentTime;
-
-  /* Speed controls volume */
+  const now =
+    audio.currentTime;
 
   gain.gain.setValueAtTime(
+
     .0001,
-    t
+
+    now
+
   );
 
   gain.gain.exponentialRampToValueAtTime(
+
     .08 + strength * .55,
-    t + .003
+
+    now + .003
+
   );
 
-  src.connect(filter);
+  source.connect(
+    filter
+  );
 
-  filter.connect(gain);
+  filter.connect(
+    gain
+  );
 
-  gain.connect(master);
+  gain.connect(
+    masterGain
+  );
 
-  gain.connect(wet);
+  gain.connect(
+    reverbGain
+  );
 
-  const v = {
+  let cleaned = false;
 
-    src,
+  const voice = {
 
-    clean() {
+    source,
 
-      src.disconnect();
+    cleanup() {
+
+      if (cleaned) {
+        return;
+      }
+
+      cleaned = true;
+
+      source.disconnect();
 
       filter.disconnect();
 
       gain.disconnect();
 
-      voices.delete(v);
+      voices.delete(
+        voice
+      );
     }
+
   };
 
-  voices.add(v);
+  voices.add(
+    voice
+  );
 
-  src.onended = () => {
+  source.onended = () => {
 
-    v.clean();
+    voice.cleanup();
   };
 
-  src.start();
+  source.start();
 }
 
 /* =========================================================
-   SOUND BUTTON
+   AUDIO CONTROLS
    ========================================================= */
 
 $("soundBtn").onclick = async () => {
 
   try {
 
-    if (sound) {
+    if (soundEnabled) {
 
-      sound = false;
+      soundEnabled =
+        false;
 
-      for (const v of [...voices]) {
+      for (
+        const voice of [...voices]
+      ) {
 
         try {
-          v.src.stop();
+
+          voice.source.stop();
+
         } catch {}
 
-        v.clean();
+        voice.cleanup();
       }
 
       await audio.suspend();
 
     } else {
 
-      await enableAudio();
+      await initializeAudio();
     }
 
     $("soundBtn").textContent =
-      sound
+
+      soundEnabled
+
         ? "Disable Sound"
+
         : "Enable Sound";
 
-    msg(
-      sound
+    message(
+
+      soundEnabled
+
         ? "Sound enabled."
-        : "Sound off."
+
+        : "Sound disabled."
+
     );
 
-  } catch (e) {
+  } catch (error) {
 
-    msg(
+    message(
+
       "Audio error: " +
-      e.message
+
+      error.message
+
     );
   }
 };
 
-/* =========================================================
-   AUDIO CONTROLS
-   ========================================================= */
-
-$("volume").oninput = volume;
+$("volume").oninput =
+  updateVolume;
 
 $("muteBtn").onclick = () => {
 
-  muted = !muted;
+  muted =
+    !muted;
 
-  volume();
+  updateVolume();
 
   $("muteBtn").textContent =
+
     muted
+
       ? "Unmute"
+
       : "Mute";
 };
 
-$("revBtn").onclick = () => {
+$("reverbBtn").onclick = () => {
 
-  verb = !verb;
+  reverbEnabled =
+    !reverbEnabled;
 
-  $("revBtn").textContent =
-    "Reverb " +
-    (verb ? "On" : "Off");
+  $("reverbBtn").textContent =
 
-  $("revBtn").classList.toggle(
+    reverbEnabled
+
+      ? "Reverb On"
+
+      : "Reverb Off";
+
+  $("reverbBtn").classList.toggle(
+
     "active",
-    verb
+
+    reverbEnabled
+
   );
 
-  if (wet) {
+  if (
+    reverbGain &&
+    audio
+  ) {
 
-    wet.gain.setTargetAtTime(
+    reverbGain.gain.setTargetAtTime(
 
-      verb ? .18 : 0,
+      reverbEnabled
+        ? .18
+        : 0,
 
       audio.currentTime,
 
       .03
+
     );
   }
 };
 
 /* =========================================================
-   MOUSE AND TOUCH FALLBACK
+   MOUSE AND TOUCH
    ========================================================= */
 
-function pointerPos(e) {
+function pointerPosition(e) {
 
-  const r =
+  const rect =
     canvas.getBoundingClientRect();
 
-  return norm({
+  return normalizedPoint({
 
     x:
-      (e.clientX - r.left) / W,
+      (
+        e.clientX -
+        rect.left
+      ) / W,
 
     y:
-      (e.clientY - r.top) / H
+      (
+        e.clientY -
+        rect.top
+      ) / H
+
   });
 }
 
 $("modeBtn").onclick = () => {
 
-  mode =
-    mode === "play"
+  pointerMode =
+
+    pointerMode === "play"
+
       ? "create"
+
       : "play";
 
-  pointerDraft = null;
+  pointerDraft =
+    null;
 
-  prevPointer = null;
+  pointerPrevious =
+    null;
 
   $("modeBtn").textContent =
-    mode === "play"
+
+    pointerMode === "play"
+
       ? "Create Mode"
+
       : "Play Mode";
 
   $("modeBtn").classList.toggle(
+
     "active",
-    mode === "create"
+
+    pointerMode === "create"
+
   );
 
-  msg(
-    mode === "create"
-      ? "Drag on the stage to create."
-      : "Sweep across a string to play."
+  message(
+
+    pointerMode === "create"
+
+      ? "Drag across the stage to create a string."
+
+      : "Sweep across strings to play."
+
   );
 };
 
 canvas.onpointerdown = e => {
 
-  const p = pointerPos(e);
+  const point =
+    pointerPosition(e);
 
   if (
-    mode === "create" ||
+
+    pointerMode === "create" ||
+
     e.shiftKey
+
   ) {
 
     pointerDraft = {
 
-      a: p,
+      a: point,
 
-      b: p,
+      b: point,
 
       id: e.pointerId
+
     };
 
     canvas.setPointerCapture(
+
       e.pointerId
+
     );
 
   } else {
 
-    prevPointer = p;
+    pointerPrevious =
+      point;
 
     pointerTime =
       performance.now();
 
-    if (e.pointerType !== "mouse") {
+    if (
+      e.pointerType !== "mouse"
+    ) {
 
       canvas.setPointerCapture(
+
         e.pointerId
+
       );
     }
   }
@@ -2711,76 +3930,119 @@ canvas.onpointerdown = e => {
 
 canvas.onpointermove = e => {
 
-  const p = pointerPos(e);
+  const point =
+    pointerPosition(e);
 
-  const t = performance.now();
+  const now =
+    performance.now();
 
   if (pointerDraft) {
 
     if (
-      pointerDraft.id === e.pointerId
+
+      pointerDraft.id ===
+      e.pointerId
+
     ) {
 
-      pointerDraft.b = p;
+      pointerDraft.b =
+        point;
     }
 
     return;
   }
 
   if (
-    mode !== "play" ||
-    (
-      e.pointerType !== "mouse" &&
-      !e.buttons
-    )
+    pointerMode !== "play"
   ) {
     return;
   }
 
-  if (prevPointer) {
+  if (
 
-    pluck(
+    e.pointerType !== "mouse" &&
 
-      prevPointer,
+    !e.buttons
 
-      p,
+  ) {
 
-      dist(prevPointer, p) /
-      Math.max(
-        .008,
-        (t - pointerTime) / 1000
-      ),
+    return;
+  }
 
-      "p" + e.pointerId,
+  if (pointerPrevious) {
 
-      t
+    const dt = Math.max(
+
+      .008,
+
+      (
+        now -
+        pointerTime
+      ) / 1000
+
+    );
+
+    const speed =
+
+      distance(
+
+        pointerPrevious,
+
+        point
+
+      ) / dt;
+
+    detectPluck(
+
+      pointerPrevious,
+
+      point,
+
+      speed,
+
+      "pointer-" + e.pointerId,
+
+      now
+
     );
   }
 
-  prevPointer = p;
+  pointerPrevious =
+    point;
 
-  pointerTime = t;
+  pointerTime =
+    now;
 };
 
 canvas.onpointerup = e => {
 
   if (
-    pointerDraft?.id === e.pointerId
+
+    pointerDraft &&
+
+    pointerDraft.id ===
+      e.pointerId
+
   ) {
 
     addString(
 
       pointerDraft.a,
 
-      pointerPos(e)
+      pointerPosition(e)
+
     );
 
-    pointerDraft = null;
+    pointerDraft =
+      null;
   }
 
-  if (e.pointerType !== "mouse") {
+  if (
+    e.pointerType !== "mouse"
+  ) {
 
-    prevPointer = null;
+    pointerPrevious =
+      null;
   }
 };
 
@@ -2788,494 +4050,1077 @@ canvas.onpointercancel = () => {
 
   pointerDraft = null;
 
-  prevPointer = null;
+  pointerPrevious = null;
 };
 
 canvas.onpointerleave = () => {
 
   if (!pointerDraft) {
 
-    prevPointer = null;
+    pointerPrevious = null;
   }
 };
+
+/* =========================================================
+   RAINBOW STRING GRAPHICS
+
+   Multiple colored strokes create neon glow.
+   Static strings are cached for performance.
+   ========================================================= */
+
+function makeGradient(
+
+  context,
+
+  a,
+
+  b,
+
+  palette
+
+) {
+
+  const gradient =
+    context.createLinearGradient(
+
+      a.x,
+
+      a.y,
+
+      b.x,
+
+      b.y
+
+    );
+
+  for (
+
+    let i = 0;
+
+    i < palette.length;
+
+    i++
+
+  ) {
+
+    gradient.addColorStop(
+
+      i /
+      (palette.length - 1),
+
+      palette[i]
+
+    );
+  }
+
+  return gradient;
+}
+
+function drawStaticString(
+
+  context,
+
+  string
+
+) {
+
+  const a =
+    pixelPoint(string.a);
+
+  const b =
+    pixelPoint(string.b);
+
+  const length =
+    distance(a, b);
+
+  if (
+    length < 1
+  ) {
+    return;
+  }
+
+  const gradient =
+    makeGradient(
+
+      context,
+
+      a,
+
+      b,
+
+      string.palette
+
+    );
+
+  context.save();
+
+  context.lineCap =
+    "round";
+
+  // Outer rainbow glow.
+
+  context.strokeStyle =
+    gradient;
+
+  const widths = [
+
+    [15, .035],
+
+    [9, .08],
+
+    [5, .23],
+
+    [2.5, .95]
+
+  ];
+
+  for (
+    const [width, opacity]
+    of widths
+  ) {
+
+    context.globalAlpha =
+      opacity;
+
+    context.lineWidth =
+      width;
+
+    context.beginPath();
+
+    context.moveTo(
+
+      a.x,
+
+      a.y
+
+    );
+
+    context.lineTo(
+
+      b.x,
+
+      b.y
+
+    );
+
+    context.stroke();
+  }
+
+  // Bright inner core.
+
+  context.globalAlpha = .9;
+
+  context.strokeStyle =
+    "#f5f7ff";
+
+  context.lineWidth =
+    .8;
+
+  context.beginPath();
+
+  context.moveTo(
+
+    a.x,
+
+    a.y
+
+  );
+
+  context.lineTo(
+
+    b.x,
+
+    b.y
+
+  );
+
+  context.stroke();
+
+  // Colored endpoints.
+
+  for (
+    const [index, point]
+    of [a, b].entries()
+  ) {
+
+    const color =
+
+      index === 0
+
+        ? string.palette[0]
+
+        : string.palette[
+            string.palette.length - 1
+          ];
+
+    context.fillStyle =
+      color;
+
+    context.globalAlpha =
+      .22;
+
+    context.beginPath();
+
+    context.arc(
+
+      point.x,
+
+      point.y,
+
+      8,
+
+      0,
+
+      Math.PI * 2
+
+    );
+
+    context.fill();
+
+    context.globalAlpha =
+      1;
+
+    context.beginPath();
+
+    context.arc(
+
+      point.x,
+
+      point.y,
+
+      3.5,
+
+      0,
+
+      Math.PI * 2
+
+    );
+
+    context.fill();
+
+    context.fillStyle =
+      "#ffffff";
+
+    context.beginPath();
+
+    context.arc(
+
+      point.x,
+
+      point.y,
+
+      1.5,
+
+      0,
+
+      Math.PI * 2
+
+    );
+
+    context.fill();
+  }
+
+  const nx =
+
+    -(b.y - a.y) /
+
+    length;
+
+  const ny =
+
+    (b.x - a.x) /
+
+    length;
+
+  const mx =
+
+    (a.x + b.x) / 2 +
+
+    nx * 17;
+
+  const my =
+
+    (a.y + b.y) / 2 +
+
+    ny * 17;
+
+  context.font =
+    "600 11px system-ui";
+
+  context.textAlign =
+    "center";
+
+  context.textBaseline =
+    "middle";
+
+  const label =
+    string.note.name;
+
+  const labelWidth =
+    context.measureText(label).width + 14;
+
+  context.fillStyle =
+    "rgba(5, 8, 24, .85)";
+
+  context.beginPath();
+
+  if (
+    context.roundRect
+  ) {
+
+    context.roundRect(
+
+      mx - labelWidth / 2,
+
+      my - 10,
+
+      labelWidth,
+
+      20,
+
+      7
+
+    );
+
+  } else {
+
+    context.rect(
+
+      mx - labelWidth / 2,
+
+      my - 10,
+
+      labelWidth,
+
+      20
+
+    );
+  }
+
+  context.fill();
+
+  context.fillStyle =
+    string.palette[2];
+
+  context.fillText(
+
+    label,
+
+    mx,
+
+    my
+
+  );
+
+  context.restore();
+}
+
+function rebuildStringLayer() {
+
+  stringCtx.clearRect(
+
+    0,
+    0,
+
+    W,
+    H
+
+  );
+
+  for (
+    const string of strings
+  ) {
+
+    drawStaticString(
+
+      stringCtx,
+
+      string
+
+    );
+  }
+
+  stringsDirty =
+    false;
+}
+
+/* =========================================================
+   ANIMATED RAINBOW HIGHLIGHTS
+   ========================================================= */
+
+function drawStringAnimation(
+
+  string,
+
+  time
+
+) {
+
+  const a =
+    pixelPoint(string.a);
+
+  const b =
+    pixelPoint(string.b);
+
+  const dx =
+    b.x - a.x;
+
+  const dy =
+    b.y - a.y;
+
+  const length =
+    Math.hypot(dx, dy);
+
+  if (
+    length < 1
+  ) {
+    return;
+  }
+
+  // Traveling rainbow light.
+
+  const phase = (
+
+    time * .00022 +
+
+    string.id * .17
+
+  ) % 1;
+
+  const x =
+    a.x + dx * phase;
+
+  const y =
+    a.y + dy * phase;
+
+  const color =
+
+    string.palette[
+
+      Math.floor(
+
+        phase *
+        string.palette.length
+
+      ) % string.palette.length
+
+    ];
+
+  ctx.save();
+
+  ctx.globalCompositeOperation =
+    "lighter";
+
+  ctx.fillStyle =
+    color;
+
+  ctx.globalAlpha =
+    .25;
+
+  ctx.beginPath();
+
+  ctx.arc(
+
+    x,
+
+    y,
+
+    6,
+
+    0,
+
+    Math.PI * 2
+
+  );
+
+  ctx.fill();
+
+  ctx.globalAlpha = 1;
+
+  ctx.fillStyle =
+    "#ffffff";
+
+  ctx.beginPath();
+
+  ctx.arc(
+
+    x,
+
+    y,
+
+    1.8,
+
+    0,
+
+    Math.PI * 2
+
+  );
+
+  ctx.fill();
+
+  // String vibration after a pluck.
+
+  const elapsed =
+
+    (
+      time -
+      string.lastPluck
+    ) / 1000;
+
+  if (
+    string.lastPluck &&
+    elapsed < .9
+  ) {
+
+    const amplitude =
+
+      string.amplitude *
+
+      Math.exp(
+        -elapsed * 5
+      );
+
+    const nx =
+      -dy / length;
+
+    const ny =
+      dx / length;
+
+    const gradient =
+      makeGradient(
+
+        ctx,
+
+        a,
+
+        b,
+
+        string.palette
+
+      );
+
+    ctx.strokeStyle =
+      gradient;
+
+    ctx.lineWidth =
+      3;
+
+    ctx.beginPath();
+
+    for (
+      let i = 0;
+      i <= 24;
+      i++
+    ) {
+
+      const u =
+        i / 24;
+
+      const wave =
+
+        amplitude *
+
+        Math.sin(
+          Math.PI * u
+        ) *
+
+        Math.sin(
+          elapsed * 85
+        ) *
+
+        Math.sin(
+          Math.PI * u * 2 +
+          elapsed * 12
+        );
+
+      const px =
+
+        a.x +
+
+        dx * u +
+
+        nx * wave;
+
+      const py =
+
+        a.y +
+
+        dy * u +
+
+        ny * wave;
+
+      if (i === 0) {
+
+        ctx.moveTo(
+          px,
+          py
+        );
+
+      } else {
+
+        ctx.lineTo(
+          px,
+          py
+        );
+      }
+    }
+
+    ctx.stroke();
+  }
+
+  ctx.restore();
+}
+
+/* =========================================================
+   DRAFT RAINBOW STRING
+   ========================================================= */
+
+function drawDraft(
+
+  a,
+
+  b
+
+) {
+
+  drawStaticString(
+
+    ctx,
+
+    {
+
+      a,
+
+      b,
+
+      palette:
+        palettes[0],
+
+      note:
+        getPitch(a, b)
+
+    }
+
+  );
+}
 
 /* =========================================================
    HAND CONNECTIONS
    ========================================================= */
 
-const links = [
+const HAND_LINKS = [
 
   [0, 1],
+
   [1, 2],
+
   [2, 3],
+
   [3, 4],
 
   [0, 5],
+
   [5, 6],
+
   [6, 7],
+
   [7, 8],
 
   [5, 9],
+
   [9, 10],
+
   [10, 11],
+
   [11, 12],
 
   [9, 13],
+
   [13, 14],
+
   [14, 15],
+
   [15, 16],
 
   [13, 17],
+
   [0, 17],
+
   [17, 18],
+
   [18, 19],
+
   [19, 20]
+
 ];
 
 /* =========================================================
    SMOOTH HAND RENDERING
 
-   Motion prediction is capped at 35 ms.
+   Predicts a small amount of future movement.
+   Prediction is capped to reduce overshoot.
 
-   Gesture detection uses filtered observations.
-   Prediction is used only for visual rendering.
+   Gesture detection continues to use observations.
    ========================================================= */
 
 function drawHand(
-  h,
-  t
+
+  hand,
+
+  time
+
 ) {
 
-  const horizon = clamp(
-
-    (t - h.stamp + 5) / 1000,
+  const age = Math.max(
 
     0,
 
-    .035
+    (
+      time -
+      hand.timestamp
+    ) / 1000
+
   );
 
-  const points = h.points.map(
-    (p, i) => {
+  if (
 
-      const v = h.vel[i];
+    age >
+    MAX_HAND_GAP / 1000
 
-      const mag = Math.hypot(
-        v.x,
-        v.y
-      );
+  ) {
 
-      const scale =
-        mag > 3
-          ? 3 / mag
-          : 1;
+    return;
+  }
 
-      return pix(
-        stagePoint({
+  const predictionTime = clamp(
 
-          x:
-            p.x +
-            v.x * horizon * scale,
+    age + .004,
 
-          y:
-            p.y +
-            v.y * horizon * scale
-        })
-      );
-    }
+    0,
+
+    MAX_PREDICTION_SECONDS
+
   );
+
+  const points =
+    hand.points.map(
+
+      (point, index) => {
+
+        const velocity =
+          hand.velocities[index];
+
+        let dx =
+
+          velocity.x *
+
+          predictionTime;
+
+        let dy =
+
+          velocity.y *
+
+          predictionTime;
+
+        const displacement =
+          Math.hypot(dx, dy);
+
+        if (
+
+          displacement >
+          MAX_PREDICTION_DISTANCE
+
+        ) {
+
+          const scale =
+
+            MAX_PREDICTION_DISTANCE /
+
+            displacement;
+
+          dx *= scale;
+
+          dy *= scale;
+        }
+
+        return pixelPoint(
+
+          stagePoint({
+
+            x:
+              point.x + dx,
+
+            y:
+              point.y + dy
+
+          })
+
+        );
+      }
+
+    );
 
   ctx.save();
 
   if (showHands) {
 
-    ctx.strokeStyle =
-      "#69eaff99";
+    const gradient =
+      ctx.createLinearGradient(
 
-    ctx.lineWidth = 1.4;
+        points[0].x,
+
+        points[0].y,
+
+        points[8].x,
+
+        points[8].y
+
+      );
+
+    gradient.addColorStop(
+      0,
+      "#51eaff"
+    );
+
+    gradient.addColorStop(
+      .5,
+      "#b886ff"
+    );
+
+    gradient.addColorStop(
+      1,
+      "#ff72d2"
+    );
+
+    // Soft outer skeleton glow.
+
+    ctx.strokeStyle =
+      gradient;
+
+    ctx.lineWidth =
+      4;
+
+    ctx.globalAlpha =
+      .18;
+
+    ctx.lineCap =
+      "round";
 
     ctx.beginPath();
 
     for (
-      const [a, b] of links
+      const [a, b] of HAND_LINKS
     ) {
 
       ctx.moveTo(
+
         points[a].x,
+
         points[a].y
+
       );
 
       ctx.lineTo(
+
         points[b].x,
+
         points[b].y
+
       );
     }
 
     ctx.stroke();
 
-    ctx.fillStyle =
-      "#8aefff";
+    ctx.globalAlpha =
+      .85;
 
-    for (const p of points) {
+    ctx.lineWidth =
+      1.4;
+
+    ctx.stroke();
+
+    // Colored landmarks.
+
+    for (
+      let i = 0;
+      i < points.length;
+      i++
+    ) {
+
+      const p =
+        points[i];
+
+      ctx.fillStyle =
+
+        i === 4 || i === 8
+
+          ? "#ffffff"
+
+          : "#78eaff";
 
       ctx.beginPath();
 
       ctx.arc(
+
         p.x,
+
         p.y,
-        2,
+
+        i === 8
+          ? 3.5
+          : 2,
+
         0,
+
         Math.PI * 2
+
       );
 
       ctx.fill();
     }
   }
 
-  /* Glowing fingertip */
+  // Glowing index fingertip.
 
-  ctx.strokeStyle =
-    h.pinching
-      ? "#caa1ff"
-      : "#69eaff";
+  const tip =
+    points[8];
 
-  ctx.shadowColor =
-    ctx.strokeStyle;
+  const color =
 
-  ctx.shadowBlur = 10;
+    hand.pinching
 
-  ctx.lineWidth = 2;
+      ? "#ff73d5"
+
+      : "#63efff";
+
+  ctx.globalAlpha =
+    .22;
+
+  ctx.fillStyle =
+    color;
 
   ctx.beginPath();
 
   ctx.arc(
 
-    points[8].x,
+    tip.x,
 
-    points[8].y,
+    tip.y,
+
+    13,
+
+    0,
+
+    Math.PI * 2
+
+  );
+
+  ctx.fill();
+
+  ctx.globalAlpha = 1;
+
+  ctx.strokeStyle =
+    color;
+
+  ctx.lineWidth =
+    2;
+
+  ctx.beginPath();
+
+  ctx.arc(
+
+    tip.x,
+
+    tip.y,
 
     8,
 
     0,
 
     Math.PI * 2
+
   );
 
   ctx.stroke();
-
-  ctx.restore();
-}
-
-/* =========================================================
-   STRING RENDERING
-   ========================================================= */
-
-function drawString(
-  s,
-  t,
-  isDraft = false
-) {
-
-  const a = pix(s.a);
-
-  const b = pix(s.b);
-
-  const dx = b.x - a.x;
-
-  const dy = b.y - a.y;
-
-  const len = Math.hypot(
-    dx,
-    dy
-  );
-
-  if (len < 1) return;
-
-  const nx = -dy / len;
-
-  const ny = dx / len;
-
-  const elapsed =
-    (t - (s.last || 0)) / 1000;
-
-  const amp = isDraft
-    ? 0
-    : (s.amp || 0) *
-      Math.exp(
-        -Math.max(0, elapsed) * 5
-      );
-
-  /* Vibrating string path */
-
-  function trace() {
-
-    ctx.beginPath();
-
-    const count =
-      amp > .2
-        ? 24
-        : 1;
-
-    for (
-      let i = 0;
-      i <= count;
-      i++
-    ) {
-
-      const u = i / count;
-
-      const w =
-        amp *
-        Math.sin(Math.PI * u) *
-        Math.sin(elapsed * 85) *
-        Math.sin(
-          2 * Math.PI * u +
-          elapsed * 12
-        );
-
-      const x =
-        a.x + dx * u + nx * w;
-
-      const y =
-        a.y + dy * u + ny * w;
-
-      if (i) {
-
-        ctx.lineTo(x, y);
-
-      } else {
-
-        ctx.moveTo(x, y);
-      }
-    }
-  }
-
-  ctx.save();
-
-  ctx.lineCap = "round";
-
-  ctx.strokeStyle =
-    s.color || "#69eaff";
-
-  ctx.shadowColor =
-    ctx.strokeStyle;
-
-  ctx.shadowBlur = 10;
-
-  ctx.lineWidth = 2.5;
-
-  trace();
-
-  ctx.stroke();
-
-  /* Bright central line */
-
-  ctx.shadowBlur = 0;
-
-  ctx.strokeStyle =
-    "#effcff";
-
-  ctx.lineWidth = .8;
-
-  trace();
-
-  ctx.stroke();
-
-  /* String endpoints */
 
   ctx.fillStyle =
-    s.color || "#69eaff";
+    "#ffffff";
 
-  for (
-    const p of [a, b]
-  ) {
+  ctx.beginPath();
 
-    ctx.beginPath();
+  ctx.arc(
 
-    ctx.arc(
-      p.x,
-      p.y,
-      3,
-      0,
-      Math.PI * 2
-    );
+    tip.x,
 
-    ctx.fill();
-  }
+    tip.y,
 
-  /* Note label */
+    2.3,
 
-  ctx.font =
-    "600 11px system-ui";
+    0,
 
-  ctx.textAlign =
-    "center";
+    Math.PI * 2
 
-  ctx.fillText(
-
-    (
-      s.note ||
-      pitch(s.a, s.b)
-    ).name,
-
-    (a.x + b.x) / 2 + nx * 15,
-
-    (a.y + b.y) / 2 + ny * 15
   );
+
+  ctx.fill();
 
   ctx.restore();
 }
 
 /* =========================================================
-   MAIN RENDER LOOP
-
-   Rendering remains independent of worker inference.
+   PARTICLE RENDERING
    ========================================================= */
 
-function render(t) {
-
-  if (disposed) return;
-
-  const dt = clamp(
-
-    (t - previousFrame) / 1000,
-
-    0,
-
-    .05
-  );
-
-  previousFrame = t;
-
-  /* Fallback for browsers without video frame callbacks */
-
-  if (!video.requestVideoFrameCallback) {
-
-    submitFrame();
-  }
-
-  ctx.clearRect(
-    0,
-    0,
-    W,
-    H
-  );
-
-  /* Background grid */
-
-  if (!running) {
-
-    ctx.strokeStyle =
-      "#95baff0e";
-
-    ctx.lineWidth = 1;
-
-    ctx.beginPath();
-
-    for (
-      let x = 0;
-      x < W;
-      x += 48
-    ) {
-
-      ctx.moveTo(x, 0);
-
-      ctx.lineTo(x, H);
-    }
-
-    for (
-      let y = 0;
-      y < H;
-      y += 48
-    ) {
-
-      ctx.moveTo(0, y);
-
-      ctx.lineTo(W, y);
-    }
-
-    ctx.stroke();
-  }
-
-  /* Persistent strings */
-
-  for (const s of strings) {
-
-    drawString(
-      s,
-      t
-    );
-  }
-
-  /* Two-hand string preview */
-
-  if (draft) {
-
-    drawString(
-
-      {
-        ...draft,
-        color: "#b69aff"
-      },
-
-      t,
-
-      true
-    );
-  }
-
-  /* Mouse / touch preview */
-
-  if (pointerDraft) {
-
-    drawString(
-
-      pointerDraft,
-
-      t,
-
-      true
-    );
-  }
-
-  /* Hands */
+function drawParticles(dt) {
 
   if (
-    t - (hands[0]?.stamp ?? t) < 180
+    !particles.length
   ) {
 
-    for (const h of hands) {
-
-      drawHand(
-        h,
-        t
-      );
-    }
+    return;
   }
-
-  /* Particles */
-
-  particles = particles.filter(
-    p => p.life > 0
-  );
 
   ctx.save();
 
-  for (const p of particles) {
+  ctx.globalCompositeOperation =
+    "lighter";
+
+  particles =
+    particles.filter(
+
+      p => p.life > 0
+
+    );
+
+  const friction =
+    Math.exp(-dt * 2);
+
+  for (
+    const p of particles
+  ) {
 
     p.life -= dt;
 
-    p.x += p.vx * dt;
+    p.x +=
+      p.vx * dt;
 
-    p.y += p.vy * dt;
+    p.y +=
+      p.vy * dt;
+
+    p.vx *=
+      friction;
+
+    p.vy *=
+      friction;
 
     ctx.globalAlpha = clamp(
 
-      p.life * 2,
+      p.life / .75,
 
       0,
 
       1
+
     );
 
     ctx.fillStyle =
@@ -3289,60 +5134,266 @@ function render(t) {
 
       p.y,
 
-      2,
+      p.size,
 
       0,
 
       Math.PI * 2
+
     );
 
     ctx.fill();
   }
 
   ctx.restore();
+}
 
-  frame =
-    requestAnimationFrame(render);
+/* =========================================================
+   BACKGROUND GRID
+   ========================================================= */
+
+function drawGrid() {
+
+  ctx.save();
+
+  ctx.strokeStyle =
+    "rgba(140,180,255,.06)";
+
+  ctx.lineWidth = 1;
+
+  ctx.beginPath();
+
+  for (
+
+    let x = 0;
+
+    x < W;
+
+    x += 48
+
+  ) {
+
+    ctx.moveTo(
+      x,
+      0
+    );
+
+    ctx.lineTo(
+      x,
+      H
+    );
+  }
+
+  for (
+
+    let y = 0;
+
+    y < H;
+
+    y += 48
+
+  ) {
+
+    ctx.moveTo(
+      0,
+      y
+    );
+
+    ctx.lineTo(
+      W,
+      y
+    );
+  }
+
+  ctx.stroke();
+
+  ctx.restore();
+}
+
+/* =========================================================
+   MAIN RENDER LOOP
+
+   Rendering is independent of worker inference.
+   ========================================================= */
+
+function render(time) {
+
+  if (disposed) {
+    return;
+  }
+
+  const dt = clamp(
+
+    (
+      time -
+      previousFrame
+    ) / 1000,
+
+    0,
+
+    .05
+
+  );
+
+  previousFrame =
+    time;
+
+  // Browser fallback without video frame callbacks.
+
+  if (
+    !video.requestVideoFrameCallback
+  ) {
+
+    submitFrame();
+  }
+
+  ctx.clearRect(
+
+    0,
+    0,
+
+    W,
+    H
+
+  );
+
+  if (!running) {
+
+    drawGrid();
+  }
+
+  // Rebuild static rainbow graphics only when needed.
+
+  if (stringsDirty) {
+
+    rebuildStringLayer();
+  }
+
+  ctx.drawImage(
+
+    stringLayer,
+
+    0,
+    0,
+
+    W,
+    H
+
+  );
+
+  // Lightweight animated highlights.
+
+  for (
+    const string of strings
+  ) {
+
+    drawStringAnimation(
+
+      string,
+
+      time
+
+    );
+  }
+
+  if (draft) {
+
+    drawDraft(
+
+      draft.a,
+
+      draft.b
+
+    );
+  }
+
+  if (pointerDraft) {
+
+    drawDraft(
+
+      pointerDraft.a,
+
+      pointerDraft.b
+
+    );
+  }
+
+  // Draw predicted hand positions at display refresh rate.
+
+  for (
+    const hand of hands
+  ) {
+
+    drawHand(
+
+      hand,
+
+      time
+
+    );
+  }
+
+  drawParticles(dt);
+
+  animationId =
+    requestAnimationFrame(
+      render
+    );
 }
 
 /* =========================================================
    VIEW CONTROLS
    ========================================================= */
 
-$("viewBtn").onclick = () => {
+$("videoBtn").onclick = () => {
 
-  showVideo = !showVideo;
+  showVideo =
+    !showVideo;
 
   video.style.opacity =
+
     showVideo
+
       ? ".7"
+
       : "0";
 
-  $("viewBtn").textContent =
-    "Video " +
-    (showVideo ? "On" : "Off");
+  $("videoBtn").textContent =
 
-  $("viewBtn").classList.toggle(
+    showVideo
+
+      ? "Video On"
+
+      : "Video Off";
+
+  $("videoBtn").classList.toggle(
 
     "active",
 
     showVideo
+
   );
 };
 
 $("handsBtn").onclick = () => {
 
-  showHands = !showHands;
+  showHands =
+    !showHands;
 
   $("handsBtn").textContent =
-    "Hands " +
-    (showHands ? "On" : "Off");
+
+    showHands
+
+      ? "Hands On"
+
+      : "Hands Off";
 
   $("handsBtn").classList.toggle(
 
     "active",
 
     showHands
+
   );
 };
 
@@ -3358,7 +5409,8 @@ $("helpBtn").onclick = () => {
 
 $("closeHelp").onclick = () => {
 
-  $("help").hidden = true;
+  $("help").hidden =
+    true;
 };
 
 /* =========================================================
@@ -3369,18 +5421,21 @@ $("fullBtn").onclick = async () => {
 
   try {
 
-    if (document.fullscreenElement) {
+    if (
+      document.fullscreenElement
+    ) {
 
       await document.exitFullscreen();
 
     } else {
 
-      await $("app").requestFullscreen();
+      await $("app")
+        .requestFullscreen();
     }
 
   } catch {
 
-    msg(
+    message(
       "Fullscreen unavailable in this browser."
     );
   }
@@ -3391,18 +5446,44 @@ $("fullBtn").onclick = async () => {
    ========================================================= */
 
 document.addEventListener(
+
   "keydown",
-  e => {
 
-    if (e.key === "Escape") {
+  event => {
 
-      $("help").hidden = true;
+    if (
+      event.key === "Escape"
+    ) {
 
-      pointerDraft = null;
+      $("help").hidden =
+        true;
 
-      draft = null;
+      pointerDraft =
+        null;
+
+      draft =
+        null;
+    }
+
+    if (
+
+      (
+        event.ctrlKey ||
+        event.metaKey
+      ) &&
+
+      event.key.toLowerCase() === "z" &&
+
+      document.activeElement?.tagName !== "INPUT"
+
+    ) {
+
+      event.preventDefault();
+
+      $("undoBtn").click();
     }
   }
+
 );
 
 /* =========================================================
@@ -3410,42 +5491,55 @@ document.addEventListener(
    ========================================================= */
 
 window.addEventListener(
+
   "pagehide",
+
   () => {
 
     disposed = true;
 
     cancelAnimationFrame(
-      frame
+
+      animationId
+
     );
 
     stopCamera();
 
-    observer.disconnect();
+    resizeObserver.disconnect();
 
     if (audio) {
 
       audio.close().catch(
+
         () => {}
+
       );
     }
 
-    cache.clear();
+    audioBuffers.clear();
   }
+
 );
 
 window.addEventListener(
+
   "pageshow",
-  e => {
+
+  event => {
 
     if (
-      e.persisted &&
+
+      event.persisted &&
+
       disposed
+
     ) {
 
       location.reload();
     }
   }
+
 );
 
 /* =========================================================
@@ -3454,8 +5548,10 @@ window.addEventListener(
 
 updateUI();
 
-frame =
-  requestAnimationFrame(render);
+animationId =
+  requestAnimationFrame(
+    render
+  );
 
 </script>
 
